@@ -65,6 +65,10 @@ The demo app has four pages.
 | --- | --- | --- |
 | ![Two sliders that change the light](docs/images/light_black.jpg) | ![The list of parts](docs/images/parts_light.jpg) | ![A search in the list of parts](docs/images/search_light.jpg) |
 
+On an iPad, the tabs are in a sidebar.
+
+![The demo app on an iPad, with a round lens on the vein of the opal](docs/images/wide_lens.jpg)
+
 ## Components
 
 | | | |
