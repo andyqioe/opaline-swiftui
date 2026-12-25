@@ -8,46 +8,40 @@ permissions:
   contents: write
 
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: uname -a
   test:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { runner: xcode-27, phone: iPhone 18 Pro }
-          - { runner: macos-26, phone: iPhone 17 Pro }
+          - { name: bench, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineTests -only-testing:OpalineDemoUITests/BenchTests" }
+          - { name: access, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineDemoUITests/AccessTests" }
+          - { name: shots, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineDemoUITests/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
+          - { name: tablet, runner: macos-26, device: iPad Air 11-inch (M3), tests: "-only-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 40
     env:
-      PHONE: ${{ matrix.phone }}
-      DESTINATION: platform=iOS Simulator,name=${{ matrix.phone }}
+      DEVICE: ${{ matrix.device }}
+      DESTINATION: platform=iOS Simulator,name=${{ matrix.device }}
     steps:
       - uses: actions/checkout@v5
-      - name: Show the tools
-        run: |
-          mkdir -p out/shots
-          { xcodebuild -version; xcrun simctl list devices available; xcodebuild -showComponent MetalToolchain; xcrun metal --version; } 2>&1 | tee out/tools.log || true
-      - name: Get the Metal compiler
-        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - name: Build
         run: |
-          xcrun simctl boot "$PHONE" || true
+          mkdir -p out/shots
+          { xcodebuild -version; xcrun simctl list devices available; } > out/tools.log 2>&1 || true
+          xcrun simctl boot "$DEVICE" || true
           xcodebuild build-for-testing -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DESTINATION" \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
       - name: Test
         run: |
-          xcrun simctl bootstatus "$PHONE" -b
-          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
-            -destination "$DESTINATION" -derivedDataPath build -parallel-testing-enabled NO > out/test.log 2>&1
+            -destination "$DESTINATION" -derivedDataPath build -parallel-testing-enabled NO ${{ matrix.tests }} > out/test.log 2>&1
       - name: Save the output on a branch
         if: always()
         run: |
           grep -E "error:|warning:" out/build.log | sort -u | head -200 > out/errors.log || true
           cd out && ls -la . shots
-          git init -q -b "ci_${{ matrix.runner }}" && git add -A
+          git init -q -b "ci_${{ matrix.name }}" && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Output of run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci_${{ matrix.runner }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci_${{ matrix.name }}"
