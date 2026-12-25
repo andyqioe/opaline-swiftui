@@ -1,0 +1,66 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -derivedDataPath build -destination id=67A8E969-C27E-4394-9858-7D3757EB5E8C -parallel-testing-enabled NO "-only-testing:OpalineDemoUITests/ScreenshotTests/test_wide"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:67A8E969-C27E-4394-9858-7D3757EB5E8C, OS:26.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:67A8E969-C27E-4394-9858-7D3757EB5E8C, OS:26.2, name:iPad Pro 11-inch (M5) }
+2026-12-25 05:29:05.835141+0000 OpalineDemoUITests-Runner[50638:137642] [Default] Running tests...
+2026-12-25 05:29:05.953558+0000 OpalineDemoUITests-Runner[50638:137642] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 05:29:14.864.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 05:29:14.866.
+Test Suite 'ScreenshotTests' started at 2026-12-25 05:29:14.867.
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_wide]' started.
+    t =     0.00s Start Test at 2026-12-25 05:29:14.871
+    t =     1.20s Set Up
+    t =     1.21s     Open io.github.andyqioe.OpalineDemo
+    t =     1.21s         Launch io.github.andyqioe.OpalineDemo
+    t =    19.69s             Setting up automation session
+    t =    19.79s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    20.80s Setting device orientation to Landscape Left
+    t =    20.82s     Device orientation changed to Landscape Left
+    t =    21.09s     Interface orientation changed to Landscape Right
+    t =    21.79s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    22.14s     Wait for com.apple.springboard to idle
+    t =    25.38s Tap "Cuts" Button
+    t =    25.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    25.38s     Find the "Cuts" Button
+Resolve Package Graph
+    t =    26.68s         Find the "Cuts" Button (retry 1)
+
+    t =    27.97s         Find the "Cuts" Button (retry 2)
+    t =    28.14s Requesting snapshot of accessibility hierarchy for app with pid 51037
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/ScreenshotTests.swift:86: error: -[OpalineDemoUITests.ScreenshotTests test_wide] : Failed to tap "Cuts" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"Cuts" IN identifiers'`, given input App element pid: 51037
+    t =    28.82s Tear Down
+2026-12-25 05:29:44.226007+0000 OpalineDemoUITests-Runner[50638:137642] [general] *** Assertion failure in -[OpalineDemoUITests.ScreenshotTests _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:], XCTestCase+IssueHandling.m:273
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_wide]' failed (29.455 seconds).
+2026-12-25 05:29:44.324985+0000 OpalineDemoUITests-Runner[50638:137642] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 05:29:44.325349+0000 OpalineDemoUITests-Runner[50638:138128] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 05:29:46.316427+0000 OpalineDemoUITests-Runner[51914:141102] [Default] Running tests...
+2026-12-25 05:29:46.389029+0000 OpalineDemoUITests-Runner[51914:141102] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Landscape Right
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 05:29:47.344.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 05:29:47.344.
+Test Suite 'OpalineDemoUITests.xctest' passed at 2026-12-25 05:29:47.344.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 05:29:47.344.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-25 05:30:38.840 xcodebuild[48389:131589] [MT] IDETestOperationsObserverDebug: 114.967 elapsed -- Testing started completed.
+2026-12-25 05:30:38.841 xcodebuild[48389:131589] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 05:30:38.841 xcodebuild[48389:131589] [MT] IDETestOperationsObserverDebug: 114.967 sec, +114.967 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-OpalineDemo-2026.12.25_05-28-34-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
