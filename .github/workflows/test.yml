@@ -1,0 +1,25 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVICE: platform=iOS Simulator,name=iPhone 17 Pro
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the library
+        run: xcodebuild test -scheme Opaline -destination "$DEVICE" CODE_SIGNING_ALLOWED=NO
+      - name: Test the demo app
+        run: |
+          xcodebuild test -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DEVICE" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
