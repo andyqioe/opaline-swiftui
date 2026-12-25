@@ -76,6 +76,7 @@ final class StoneRenderer {
   private static let _MAX_TEXELS = 2_600_000.0  // A larger stone uses more memory and shows no more detail.
   private static let _BLUR_SHARE: Float = 0.06  // Blur at f/2.8, as a part of the longer side.
   private static let _MAX_STONES = 2            // One for each direction of the device.
+  private static let _MAX_GLASSES = 64          // Metal copies a maximum of 4 KB of options for a pass.
   private static let _VEIL_LIGHT = SIMD3<Float>(0.1022, 0.1329, 0.4793)  // #5a66b8, linear.
   private static let _VEIL_BLACK = SIMD3<Float>(0.0116, 0.0144, 0.1301)  // #1c2065, linear.
   private static let _NO_GLASS = GlassShape(
@@ -108,6 +109,7 @@ final class StoneRenderer {
     guard let commands = _queue.makeCommandBuffer(), let stone = _find_stone(image.size, commands) else { return nil }
     _light_stone(stone, image.lighting, commands)
     let texels = Float(max(stone.scene.width, stone.scene.height))
+    let glasses = Array(image.glasses.prefix(Self._MAX_GLASSES))
     let view = ViewOptions(
       size: SIMD2(Float(target.width), Float(target.height)),
       light: image.lighting.light,
@@ -115,10 +117,10 @@ final class StoneRenderer {
       blur: image.blur * Self._BLUR_SHARE * texels,
       focus: image.focus,
       scale: image.scale,
-      glass_count: UInt32(image.glasses.count))
+      glass_count: UInt32(glasses.count))
     commands.run_pass(_lens_pass, to: [target], reads: [stone.scene]) { encoder in
       encoder.set_options([view], at: 0)
-      encoder.set_options(image.glasses.isEmpty ? [Self._NO_GLASS] : image.glasses, at: 1)
+      encoder.set_options(glasses.isEmpty ? [Self._NO_GLASS] : glasses, at: 1)
     }
     image_count += 1
     return commands

@@ -4,7 +4,7 @@ Glass components for SwiftUI, over an opal that Metal draws.
 
 | Light opal | Black opal | Tune the lens |
 | --- | --- | --- |
-| ![A round lens bends the fire of a light opal](docs/images/lens_light.jpg) | ![A round lens on a black opal](docs/images/lens_dark.jpg) | ![A sheet of glass with six sliders for the lens](docs/images/tune_light.jpg) |
+| ![A round lens bends the fire of a light opal](docs/images/lens_light.jpg) | ![A round lens on a black opal](docs/images/lens_black.jpg) | ![A sheet of glass with six sliders for the lens](docs/images/tune_light.jpg) |
 
 - **The stone.** Metal draws a blue opal. Bragg’s law gives each crystal plate its color, so the fire changes when you tilt the phone.
 - **The lens.** `Lens` is a piece of glass that Metal draws on the opal. You set its zoom, bend, depth, dispersion and frost.
@@ -15,13 +15,15 @@ This is the SwiftUI version of [Opaline for React](https://github.com/andyqioe/o
 
 ## Install
 
-Add the package in Xcode, or add this line to `Package.swift`:
-
-```swift
-.package(url: "https://github.com/andyqioe/opaline-swiftui", branch: "main")
-```
-
 You need iOS 26 or iPadOS 26, and Xcode 26 or later.
+
+1. Add the package in Xcode, or add this line to `Package.swift`:
+
+   ```swift
+   .package(url: "https://github.com/andyqioe/opaline-swiftui", branch: "main")
+   ```
+
+2. Open `AccentColor` in the asset catalog of your app. Set the color to `#4A35D9`, and set the dark color to `#6C5CFA`. SwiftUI uses it for filled buttons, sliders and selected tabs.
 
 ## Use
 
@@ -49,19 +51,58 @@ struct CutScreen: View {
 
 The fire follows the tilt of the device. If a person sets Reduce Motion, it does not move.
 
+The [brand guide](https://github.com/andyqioe/opaline/blob/main/docs/README.md) of the React version has the rules for color, type, space, motion and voice.
+
 ## Screens
 
-The demo app has four pages. On an iPad, the tab bar can become a sidebar.
+The demo app has four pages.
 
 | Cutting list | Form | Alert |
 | --- | --- | --- |
-| ![A list of opal cuts on a pane of glass](docs/images/cuts_light.jpg) | ![A form that shows an error](docs/images/form_light.jpg) | ![An alert, with the opal out of focus](docs/images/alert_dark.jpg) |
+| ![A list of opal cuts on a pane of glass](docs/images/cuts_light.jpg) | ![A form on a sheet of glass](docs/images/form_light.jpg) | ![An alert, with the opal out of focus](docs/images/alert_black.jpg) |
 
 | Light and focus | Parts | Search |
 | --- | --- | --- |
-| ![Two sliders that change the light](docs/images/light_dark.jpg) | ![The list of parts](docs/images/parts_light.jpg) | ![A search in the list of parts](docs/images/search_light.jpg) |
+| ![Two sliders that change the light](docs/images/light_black.jpg) | ![The list of parts](docs/images/parts_light.jpg) | ![A search in the list of parts](docs/images/search_light.jpg) |
 
-## The lens
+![The demo app on an iPad](docs/images/wide_lens.jpg)
+
+## Components
+
+| | | |
+| --- | --- | --- |
+| ![Buttons](docs/images/part_button.jpg) Button | ![A menu](docs/images/part_menu.jpg) Menu | ![An alert](docs/images/part_alert.jpg) Alert |
+| ![Switches](docs/images/part_switch.jpg) Switch | ![Checkboxes](docs/images/part_checkbox.jpg) Checkbox | ![A radio group](docs/images/part_radio_group.jpg) Radio group |
+| ![A picker with three segments](docs/images/part_segments.jpg) Segments | ![A slider](docs/images/part_slider.jpg) Slider | ![A stepper](docs/images/part_stepper.jpg) Stepper |
+| ![Two fields, one with an error](docs/images/part_field.jpg) Field | ![A combobox](docs/images/part_combobox.jpg) Combobox | ![Three badges](docs/images/part_badge.jpg) Badge |
+| ![A progress bar and a spinner](docs/images/part_progress.jpg) Progress | ![A toast with an undo button](docs/images/part_toast.jpg) Toast | ![Two panes of glass](docs/images/part_pane.jpg) Pane |
+
+SwiftUI has most of the components. Opaline adds only the components that SwiftUI does not have on iOS. This package has the names in bold.
+
+| Opaline for React | Opaline for SwiftUI |
+| --- | --- |
+| Stone | **`stone_background()`** |
+| Glass, List | **`Lens`**, **`pane()`** |
+| Field, Input | **`Field`** with a `TextField` |
+| Combobox | **`Combobox`** |
+| Checkbox | `Toggle` with **`CheckboxStyle`** |
+| RadioGroup | **`RadioGroup`** |
+| Badge | **`Badge`** |
+| Toast | **`toast()`** |
+| Button | `Button` with `.borderedProminent`, `.bordered` or `.glass` |
+| Dialog, Sheet, Modal | `alert()`, `sheet()` with **`sheet_title()`** |
+| Menu, ContextMenu, Select | `Menu`, `contextMenu()`, `Picker` |
+| SegmentedControl | `Picker` with `.segmented` |
+| Switch, Slider, Stepper | `Toggle`, `Slider`, `Stepper` |
+| Progress, Spinner | `ProgressView` |
+| TabBar, Sidebar, Toolbar | `TabView`, `toolbar()` |
+| SearchField | `searchable()` |
+| Icon | `Image(systemName:)` |
+| ScrollArea | `ScrollView` |
+
+`Palette`, `TypeStyle`, `Space` and `Radius` have the colors, the text styles, the distances and the corner radii.
+
+### The lens
 
 The frame of a `Lens` gives its size. The corner radius gives its shape. Without a corner radius, the lens is a circle or a capsule.
 
@@ -76,32 +117,6 @@ Lens(LensOptics(zoom: 1.6, bend: 1.4, depth: 1), corner_radius: 40)
 | `depth` | Width of the curved rim, from 0 to 1. At 1, the glass is a dome. | 0.6 |
 | `dispersion` | How much the rim separates the colors. | 2.2 |
 | `frost` | Blur of the opal behind the glass, in points. | 0 |
-
-## Components
-
-SwiftUI has most of the components. Opaline adds only the components that SwiftUI does not have on iOS.
-
-| Opaline for React | Opaline for SwiftUI |
-| --- | --- |
-| Stone | **`stone_background()`** |
-| Glass, List | **`Lens`**, **`pane()`** |
-| Field, Input | **`Field`** with a `TextField` |
-| Combobox | **`Combobox`** |
-| Checkbox | `Toggle` with **`CheckboxStyle`** |
-| Badge | **`Badge`** |
-| Toast | **`toast()`** |
-| Button | `Button` with `.borderedProminent`, `.bordered` or `.glass` |
-| Dialog, Sheet, Modal | `alert()`, `sheet()` |
-| Menu, ContextMenu, Select | `Menu`, `contextMenu()`, `Picker` |
-| SegmentedControl, RadioGroup | `Picker` with `.segmented` or `.inline` |
-| Switch, Slider, Stepper | `Toggle`, `Slider`, `Stepper` |
-| Progress, Spinner | `ProgressView` |
-| TabBar, Sidebar, Toolbar | `TabView`, `toolbar()` |
-| SearchField | `searchable()` |
-| Icon | `Image(systemName:)` |
-| ScrollArea | `ScrollView` |
-
-The names in bold are in this package. `Palette`, `TypeStyle`, `Space` and `Radius` have the colors, the text styles, the distances and the corner radii.
 
 ## How a frame starts
 
@@ -156,11 +171,13 @@ The tests run in the simulator. Not tested: a real iPhone, and VoiceOver.
 | Decision | Reason |
 | --- | --- |
 | The controls use Apple’s Liquid Glass | Opaline for React uses Glisse, a copy of Liquid Glass for the web. On iOS, the original is available. It works with VoiceOver, Dynamic Type and Reduce Transparency. |
-| Metal draws the opal and the `Lens` | Liquid Glass has no property for its zoom, its bend or its colors. |
+| Metal draws the opal and the `Lens` | Liquid Glass has no property for its zoom, its bend or its dispersion. |
 | One pass draws the stone and all lenses | A lens must read the pixels of the stone. In one pass, it reads the texture directly. |
 | iOS 26 or later | This is the first version with Liquid Glass. |
+| The accent color is in the app, not in the package | iOS reads it only from the app. Then one value sets the color of all controls. |
+| Only filled buttons, marks and tracks have the accent color | Purple text on dark glass is difficult to read. The other buttons have the color of the text. |
 | SF Symbols for the icons | Each iPhone has them, and they follow the size and the weight of the text. |
-| Geologica for the content, the system font in bars | The titles look the same as in the React version. The bars look the same as in each other app. |
+| Geologica for the content, the system font in bars, segments and alerts | SwiftUI has no property for the font of these controls. |
 | Text on glass has a contrast of 4.5:1 or more | A person must be able to read all text. |
 | Names in snake_case | Only the names of Apple keep their style. |
 

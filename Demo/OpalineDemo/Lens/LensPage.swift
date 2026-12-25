@@ -7,7 +7,7 @@ struct LensPage: View {
 
   @Environment(Bench.self) private var _bench
   @State private var _is_tuning = false
-  @State private var _place = RoundLens.ON_VEIN
+  @State private var _place: UnitPoint?
 
   var body: some View {
     NavigationStack {
@@ -36,7 +36,7 @@ struct LensPage: View {
       Text("Hold it to the light")
         .type_style(.TITLE)
         .accessibilityAddTraits(.isHeader)
-      Text("Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein.")
+      Text("Metal draws the opal, and the glass bends its light. Tilt the device, or move the lens across the vein.")
       ViewThatFits(in: .horizontal) {
         HStack(spacing: Space.CONTROL) { _buttons }
         VStack(alignment: .leading, spacing: Space.CONTROL) { _buttons }
@@ -51,7 +51,7 @@ struct LensPage: View {
 
   @ViewBuilder private var _buttons: some View {
     Button("Tune the lens", systemImage: "slider.horizontal.3") {
-      _place = RoundLens.ON_VEIN  // The sheet does not cover the lens there.
+      _place = nil  // The sheet does not cover the lens on the vein.
       _is_tuning = true
     }
     .buttonStyle(.borderedProminent)

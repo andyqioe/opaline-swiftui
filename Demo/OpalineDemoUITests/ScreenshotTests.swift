@@ -7,6 +7,8 @@ final class ScreenshotTests: XCTestCase {
     "Button", "Menu", "Alert", "Switch", "Checkbox", "Segments", "Radio group", "Slider", "Stepper", "Field",
     "Combobox", "Badge", "Progress", "Toast", "Pane", "Lens",
   ]
+  /// The buttons that open these parts.
+  private static let _OPENERS = ["Menu": "Actions", "Alert": "Remove this cut", "Toast": "Remove a cut"]
 
   private let _app = XCUIApplication()
   private var _folder = URL(filePath: "/")
@@ -61,14 +63,7 @@ final class ScreenshotTests: XCTestCase {
   }
 
   func test_parts() throws {
-    _app.open_page("Parts")
-    for part in Self._PARTS {
-      let link = _app.buttons[part].firstMatch
-      if !link.isHittable { _app.swipeUp() }
-      link.tap()
-      try _take_picture("part_\(part.lowercased().replacing(" ", with: "_"))")
-      _app.navigationBars.buttons.firstMatch.tap()
-    }
+    for part in Self._PARTS { try _show_part(part) }
   }
 
   func test_large_text() throws {
@@ -87,8 +82,18 @@ final class ScreenshotTests: XCTestCase {
   func test_wide() throws {
     XCUIDevice.shared.orientation = .landscapeLeft
     try _take_picture("wide_lens")
-    _app.buttons["Cuts"].firstMatch.tap()
+    _app.find_label("Cuts").tap()  // In a sidebar, a tab is not a button.
     try _take_picture("wide_cuts")
+  }
+
+  private func _show_part(_ part: String) throws {
+    _app.launch()  // This closes the menu or the alert of the last part.
+    _app.open_page("Parts")
+    let link = _app.scrollViews.buttons[part].firstMatch  // A tab has the same name as one part.
+    if !link.isHittable { _app.swipeUp() }
+    link.tap()
+    if let opener = Self._OPENERS[part] { _app.buttons[opener].tap() }
+    try _take_picture("part_\(part.lowercased().replacing(" ", with: "_"))")
   }
 
   private func _take_picture(_ name: String) throws {

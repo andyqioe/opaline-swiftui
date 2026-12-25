@@ -8,7 +8,7 @@ struct CutRow: View {
   @Environment(\.dynamicTypeSize) private var _text_size
 
   var body: some View {
-    HStack(spacing: 0) {
+    HStack(spacing: Space.ICON) {
       Toggle("\(cut.name) is set", isOn: $cut.is_set)
         .toggleStyle(CheckboxStyle())
         .labelStyle(.iconOnly)
@@ -38,7 +38,8 @@ struct CutRow: View {
   }
 
   @ViewBuilder private var _actions: some View {
-    Toggle("The cut is set", systemImage: "checkmark", isOn: $cut.is_set)
+    let icon = cut.is_set ? "arrow.uturn.backward" : "checkmark"
+    Button(cut.is_set ? "Continue the work" : "Set the cut", systemImage: icon) { cut.is_set.toggle() }
     Divider()
     Button("Remove the cut", systemImage: "trash", role: .destructive, action: ask_remove)
   }

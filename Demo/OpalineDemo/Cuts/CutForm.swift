@@ -41,9 +41,11 @@ struct CutForm: View {
       .scrollBounceBehavior(.basedOnSize)
       .sheet_title("New cut")
       .toolbar {
-        ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .close) { _dismiss() } }
+        ToolbarItem(placement: .cancellationAction) {
+          Button("Cancel", role: .close) { _dismiss() }.type_style(.LABEL)
+        }
         ToolbarItem(placement: .confirmationAction) {
-          Button("Add the cut", role: .confirm, action: _send_cut)
+          Button("Add the cut", role: .confirm, action: _send_cut).type_style(.LABEL)
         }
       }
     }

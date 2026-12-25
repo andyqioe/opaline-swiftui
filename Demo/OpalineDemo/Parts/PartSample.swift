@@ -47,15 +47,17 @@ private struct ButtonSample: View {
 }
 
 private struct MenuSample: View {
+  @State private var _has_weight = true
+
   var body: some View {
     VStack(spacing: Space.PANE) {
-      Text("Blue ridge 7").type_style(.HEADING).pane().contextMenu { _items }
+      Text(_has_weight ? "Blue ridge 7, 4.20 ct" : "Blue ridge 7").type_style(.HEADING).pane().contextMenu { _items }
       Menu("Actions", systemImage: "ellipsis") { _items }.buttonStyle(.glass).controlSize(.large)
     }
   }
 
   @ViewBuilder private var _items: some View {
-    Button("Set the cut", systemImage: "checkmark") {}
+    Toggle("Show the weight", isOn: $_has_weight)
     Button("Copy the name", systemImage: "document.on.document") {}
     Divider()
     Button("Remove the cut", systemImage: "trash", role: .destructive) {}
@@ -84,7 +86,7 @@ private struct SwitchSample: View {
 
   var body: some View {
     VStack(spacing: Space.FIELD) {
-      Toggle("Follow the tilt of the phone", isOn: $_is_lit)
+      Toggle("Follow the tilt of the device", isOn: $_is_lit)
       Toggle("The cut is set", isOn: $_is_set)
     }
     .type_style(.LABEL)

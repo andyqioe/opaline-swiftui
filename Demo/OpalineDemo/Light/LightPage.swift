@@ -71,7 +71,7 @@ private struct OpticsPane: View {
     VStack(alignment: .leading, spacing: Space.PANE) {
       LabeledSlider(label: "Aperture", text: aperture, value: $bench.aperture, range: 1.4...16)
       LabeledSlider(label: "Angle of the light", text: "\(angle)°", value: $bench.light_angle, range: -1...1)
-      Text("At f/16, all of the opal is sharp. The tilt of the phone also moves the light.")
+      Text("At f/16, all of the opal is sharp. The tilt of the device also moves the light.")
         .type_style(.NOTE)
         .foregroundStyle(Palette.INK_SOFT)
     }

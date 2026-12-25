@@ -42,7 +42,7 @@ private struct ToastLayer: ViewModifier {
 
   private func _show_message(_ shown: ToastMessage) -> some View {
     HStack(spacing: Space.CONTROL) {
-      Text(shown.text).type_style(.LABEL)
+      Text(shown.text)
       if let action_label = shown.action_label {
         Button(action_label) {
           shown.run_action()
@@ -52,6 +52,7 @@ private struct ToastLayer: ViewModifier {
         .buttonBorderShape(.capsule)
       }
     }
+    .type_style(.LABEL)
     .padding(.vertical, Space.LABEL)
     .padding(.leading, Space.PANE)
     .padding(.trailing, shown.action_label == nil ? Space.PANE : Space.LABEL)

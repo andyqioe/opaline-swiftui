@@ -24,10 +24,11 @@ struct TuneSheet: View {
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
           Button("Reset") { withAnimation { bench.lens = LensSetup() } }
+            .type_style(.LABEL)
             .disabled(bench.lens == LensSetup())
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("Done", role: .confirm) { _dismiss() }
+          Button("Done", role: .confirm) { _dismiss() }.type_style(.LABEL)
         }
       }
     }
