@@ -187,6 +187,11 @@ The tests run in the simulator. Not tested: a real iPhone, and VoiceOver.
 | Text on glass has a contrast of 4.5:1 or more | A person must be able to read all text. |
 | Names in snake_case | Only the names of Apple keep their style. |
 
-## License
+## Licenses
 
-Opaline has the [MIT license](LICENSE). The design of the glass in the React version comes from [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang. The typeface Geologica has the [SIL Open Font License](Sources/Opaline/Fonts/OFL.txt).
+Opaline has the [MIT license](LICENSE). It contains work of other people, with these licenses:
+
+- [PCG3D](https://github.com/markjarzynski/PCG3D): MIT, Copyright 2020 Mark Jarzynski and Marc Olano. The noise in the stone uses this hash function. The notice is in [`noise.h`](Sources/Opaline/Shaders/noise.h).
+- Geologica: [SIL Open Font License](Sources/Opaline/Fonts/OFL.txt), Copyright 2020 The Geologisk Project Authors.
+
+The design of the glass in the React version comes from [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang.
