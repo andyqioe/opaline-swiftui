@@ -1,0 +1,7 @@
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/noise.h:43:14: warning: unused function 'layered_noise' [-Wunused-function]
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/optics.h:13:15: warning: unused function 'decode_srgb' [-Wunused-function]
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/optics.h:18:15: warning: unused function 'encode_display' [-Wunused-function]
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/optics.h:47:15: warning: unused function 'read_soft' [-Wunused-function]
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/optics.h:54:15: warning: unused function 'find_fire' [-Wunused-function]
+2026-12-25 04:29:10.200 appintentsmetadataprocessor[6040:23772] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-25 04:29:11.999 appintentsmetadataprocessor[6051:23852] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
