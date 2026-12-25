@@ -1,0 +1,198 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -derivedDataPath build -destination id=364BE462-64FB-4DF8-8207-68405537E436 -parallel-testing-enabled NO "-only-testing:OpalineDemoUITests/ProbeTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-25 06:48:47.599541+0000 OpalineDemoUITests-Runner[11958:37562] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 06:48:53.805.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 06:48:53.807.
+Test Suite 'ProbeTests' started at 2026-12-25 06:48:53.807.
+Test Case '-[OpalineDemoUITests.ProbeTests test_checkbox]' started.
+    t =     0.00s Start Test at 2026-12-25 06:48:53.811
+    t =     0.78s Set Up
+    t =     0.79s Open io.github.andyqioe.OpalineDemo
+    t =     0.79s     Launch io.github.andyqioe.OpalineDemo
+    t =    11.91s         Setting up automation session
+    t =    14.16s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.75s Tap "Parts" Button
+    t =    17.76s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    18.36s     Find the "Parts" Button
+    t =    18.70s     Check for interrupting elements affecting "Parts" Button
+    t =    18.86s     Synthesize event
+    t =    19.34s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    21.38s Tap "Checkbox" Button
+    t =    21.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    21.40s     Find the "Checkbox" Button
+    t =    21.56s     Check for interrupting elements affecting "Checkbox" Button
+    t =    21.65s     Synthesize event
+    t =    21.95s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    22.95s Waiting 5.0s for "Remove the last" Button to exist
+    t =    24.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove the last" Button`
+    t =    24.03s         Checking existence of `"Remove the last" Button`
+    t =    24.11s Tap "Remove the last" Button
+    t =    24.11s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    24.11s     Find the "Remove the last" Button
+    t =    24.17s     Check for interrupting elements affecting "Remove the last" Button
+    t =    24.21s     Synthesize event
+    t =    24.52s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    24.54s Unable to monitor event loop
+    t =    24.55s Unable to monitor animations
+    t =    26.58s Tap "Remove the last" Button
+    t =    26.58s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    26.59s     Find the "Remove the last" Button
+    t =    26.59s Unable to monitor event loop
+    t =    27.59s     Retrying `Tap "Remove the last" Button` (attempt #2)
+    t =    27.59s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    27.59s         Find the "Remove the last" Button
+    t =    28.60s     Retrying `Tap "Remove the last" Button` (attempt #3)
+    t =    28.60s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    28.60s         Find the "Remove the last" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/ProbeTests.swift:21: error: -[OpalineDemoUITests.ProbeTests test_checkbox] : Failed to application io.github.andyqioe.OpalineDemo is not running
+    t =    29.87s Tear Down
+    t =    30.06s Checking for crash reports corresponding to unexpected termination of io.github.andyqioe.OpalineDemo
+Test Case '-[OpalineDemoUITests.ProbeTests test_checkbox]' failed (50.127 seconds).
+Test Case '-[OpalineDemoUITests.ProbeTests test_menu]' started.
+    t =     0.00s Start Test at 2026-12-25 06:49:43.943
+    t =     0.27s Set Up
+    t =     0.28s Open io.github.andyqioe.OpalineDemo
+    t =     0.28s     Launch io.github.andyqioe.OpalineDemo
+    t =     2.88s         Setting up automation session
+    t =     6.86s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.87s Tap "Parts" Button
+    t =     9.87s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.87s     Find the "Parts" Button
+    t =    10.29s     Check for interrupting elements affecting "Parts" Button
+    t =    10.37s     Synthesize event
+    t =    10.70s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.60s Tap "Slider" Button
+    t =    12.60s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.61s     Find the "Slider" Button
+    t =    12.83s     Check for interrupting elements affecting "Slider" Button
+    t =    12.90s     Synthesize event
+    t =    13.21s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.17s Waiting 5.0s for "Remove the last" Button to exist
+    t =    15.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove the last" Button`
+    t =    15.23s         Checking existence of `"Remove the last" Button`
+    t =    15.29s Tap "Remove the last" Button
+    t =    15.29s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.30s     Find the "Remove the last" Button
+    t =    15.37s     Check for interrupting elements affecting "Remove the last" Button
+    t =    15.43s     Synthesize event
+    t =    15.73s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.75s Tap "Remove the last" Button
+    t =    17.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.76s     Find the "Remove the last" Button
+    t =    17.81s     Check for interrupting elements affecting "Remove the last" Button
+    t =    17.85s     Synthesize event
+    t =    18.15s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    20.16s Tear Down
+Test Case '-[OpalineDemoUITests.ProbeTests test_menu]' passed (20.570 seconds).
+Test Case '-[OpalineDemoUITests.ProbeTests test_row]' started.
+    t =     0.00s Start Test at 2026-12-25 06:50:04.512
+    t =     0.03s Set Up
+    t =     0.03s Open io.github.andyqioe.OpalineDemo
+    t =     0.03s     Launch io.github.andyqioe.OpalineDemo
+    t =     0.03s         Terminate io.github.andyqioe.OpalineDemo:14584
+    t =    23.01s         Setting up automation session
+    t =    24.74s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    26.75s Tap "Parts" Button
+    t =    26.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    26.75s     Find the "Parts" Button
+    t =    27.16s     Check for interrupting elements affecting "Parts" Button
+    t =    27.34s     Synthesize event
+    t =    27.66s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.55s Tap "Stepper" Button
+    t =    29.55s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.55s     Find the "Stepper" Button
+    t =    29.82s     Check for interrupting elements affecting "Stepper" Button
+    t =    29.93s     Synthesize event
+    t =    29.96s         Scroll element to visible
+    t =    29.97s         Find the "Stepper" Button
+    t =    30.59s         Computed hit point {201, 649} after scrolling to visible
+    t =    30.91s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    32.03s Waiting 5.0s for "Remove the last" Button to exist
+    t =    33.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove the last" Button`
+    t =    33.09s         Checking existence of `"Remove the last" Button`
+    t =    33.18s Tap "Remove the last" Button
+    t =    33.18s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    33.19s     Find the "Remove the last" Button
+    t =    33.27s     Check for interrupting elements affecting "Remove the last" Button
+    t =    33.33s     Synthesize event
+    t =    33.66s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    35.68s Tap "Remove the last" Button
+    t =    35.68s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    35.68s     Find the "Remove the last" Button
+    t =    35.76s     Check for interrupting elements affecting "Remove the last" Button
+    t =    35.81s     Synthesize event
+    t =    36.11s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    38.13s Tear Down
+Test Case '-[OpalineDemoUITests.ProbeTests test_row]' passed (38.462 seconds).
+Test Case '-[OpalineDemoUITests.ProbeTests test_switch]' started.
+    t =     0.00s Start Test at 2026-12-25 06:50:42.975
+    t =     0.04s Set Up
+    t =     0.04s Open io.github.andyqioe.OpalineDemo
+    t =     0.04s     Launch io.github.andyqioe.OpalineDemo
+    t =     0.04s         Terminate io.github.andyqioe.OpalineDemo:15258
+    t =     3.22s         Setting up automation session
+    t =     4.53s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     6.55s Tap "Parts" Button
+    t =     6.55s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     6.56s     Find the "Parts" Button
+    t =     6.86s     Check for interrupting elements affecting "Parts" Button
+    t =     6.93s     Synthesize event
+    t =     7.32s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.13s Tap "Switch" Button
+    t =     9.13s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.19s     Find the "Switch" Button
+    t =     9.37s     Check for interrupting elements affecting "Switch" Button
+    t =     9.47s     Synthesize event
+    t =     9.78s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    10.75s Waiting 5.0s for "Remove the last" Button to exist
+    t =    11.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove the last" Button`
+    t =    11.80s         Checking existence of `"Remove the last" Button`
+    t =    11.91s Tap "Remove the last" Button
+    t =    11.91s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    11.91s     Find the "Remove the last" Button
+    t =    11.98s     Check for interrupting elements affecting "Remove the last" Button
+    t =    12.04s     Synthesize event
+    t =    12.34s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.34s Unable to monitor event loop
+    t =    12.34s Unable to monitor animations
+    t =    14.35s Tap "Remove the last" Button
+    t =    14.35s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.36s     Find the "Remove the last" Button
+    t =    14.36s Unable to monitor event loop
+    t =    15.36s     Retrying `Tap "Remove the last" Button` (attempt #2)
+    t =    15.36s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.36s         Find the "Remove the last" Button
+    t =    16.37s     Retrying `Tap "Remove the last" Button` (attempt #3)
+    t =    16.37s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    16.37s         Find the "Remove the last" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/ProbeTests.swift:21: error: -[OpalineDemoUITests.ProbeTests test_switch] : Failed to application io.github.andyqioe.OpalineDemo is not running
+    t =    16.40s Tear Down
+    t =    16.88s Checking for crash reports corresponding to unexpected termination of io.github.andyqioe.OpalineDemo
+Test Case '-[OpalineDemoUITests.ProbeTests test_switch]' failed (36.888 seconds).
+Test Suite 'ProbeTests' failed at 2026-12-25 06:51:19.864.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 146.047 (146.057) seconds
+Test Suite 'OpalineDemoUITests.xctest' failed at 2026-12-25 06:51:19.865.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 146.047 (146.058) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 06:51:19.865.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 146.047 (146.060) seconds
+2026-12-25 06:52:09.088 xcodebuild[10605:33913] [MT] IDETestOperationsObserverDebug: 227.513 elapsed -- Testing started completed.
+2026-12-25 06:52:09.089 xcodebuild[10605:33913] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 06:52:09.089 xcodebuild[10605:33913] [MT] IDETestOperationsObserverDebug: 227.513 sec, +227.513 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-OpalineDemo-2026.12.25_06-48-16-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
