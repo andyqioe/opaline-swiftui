@@ -1,0 +1,668 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -derivedDataPath build -destination id=364BE462-64FB-4DF8-8207-68405537E436 -parallel-testing-enabled NO "-only-testing:OpalineDemoUITests/ScreenshotTests" "-skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-25 05:56:16.286185+0000 OpalineDemoUITests-Runner[12249:38144] [Default] Running tests...
+2026-12-25 05:56:16.384295+0000 OpalineDemoUITests-Runner[12249:38262] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 05:56:16.429708+0000 OpalineDemoUITests-Runner[12249:38262] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 05:56:23.606.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 05:56:23.607.
+Test Suite 'ScreenshotTests' started at 2026-12-25 05:56:23.607.
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_black_opal]' started.
+    t =     0.00s Start Test at 2026-12-25 05:56:23.608
+    t =     0.84s Set Up
+    t =     0.85s     Open io.github.andyqioe.OpalineDemo
+    t =     0.85s         Launch io.github.andyqioe.OpalineDemo
+    t =    34.46s             Setting up automation session
+    t =    74.11s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    84.19s Tap "Opal" Button
+    t =    84.19s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    84.20s     Find the "Opal" Button
+    t =    84.72s     Check for interrupting elements affecting "Opal" Button
+    t =    84.94s     Synthesize event
+    t =    85.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    86.83s Tap "Black opal" Button
+    t =    86.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    86.84s     Find the "Black opal" Button
+    t =    86.99s     Check for interrupting elements affecting "Black opal" Button
+    t =    87.04s     Synthesize event
+    t =    87.34s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    91.30s Tap "Tune the lens" Button
+    t =    91.31s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    91.31s     Find the "Tune the lens" Button
+    t =    91.39s     Check for interrupting elements affecting "Tune the lens" Button
+    t =    91.45s     Synthesize event
+    t =    91.76s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =    93.93s Tap "Done" Button
+    t =    93.93s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    93.94s     Find the "Done" Button
+    t =    94.13s     Check for interrupting elements affecting "Done" Button
+    t =    94.23s     Synthesize event
+    t =    94.56s     Wait for io.github.andyqioe.OpalineDemo to idle
+
+Resolve Package Graph
+
+    t =    95.34s Tap "Light" Button
+    t =    95.34s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    95.35s     Find the "Light" Button
+    t =    95.43s     Check for interrupting elements affecting "sun.max" Button
+    t =    95.47s     Synthesize event
+    t =    95.77s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    97.90s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    97.90s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    97.90s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    98.00s     Check for interrupting elements affecting "Opaline" Application
+    t =    98.09s     Synthesize event
+    t =    98.52s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =   101.78s Tap "Cuts" Button
+    t =   101.78s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   101.79s     Find the "Cuts" Button
+    t =   101.85s     Check for interrupting elements affecting "diamond" Button
+
+    t =   101.93s     Synthesize event
+    t =   102.23s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   106.09s Tap "Actions for Coral line 11" Button
+    t =   106.09s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   106.09s     Find the "Actions for Coral line 11" Button
+Resolve Package Graph
+
+    t =   106.22s     Check for interrupting elements affecting "Actions for Coral line 11" Button
+    t =   106.28s     Synthesize event
+    t =   106.60s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   107.97s Tap "Remove the cut" Button
+    t =   107.97s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   107.98s     Find the "Remove the cut" Button
+    t =   108.14s     Check for interrupting elements affecting "trash" Button
+    t =   108.23s     Synthesize event
+    t =   108.56s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =   112.13s Tap "Remove" Button
+    t =   112.13s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   112.13s     Find the "Remove" Button
+
+    t =   112.27s     Check for interrupting elements affecting "Remove" Button
+    t =   112.36s     Synthesize event
+    t =   112.67s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =   115.06s Tear Down
+
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_black_opal]' passed (115.580 seconds).
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_large_text]' started.
+    t =     0.00s Start Test at 2026-12-25 05:58:19.192
+    t =     0.09s Set Up
+    t =     0.09s     Open io.github.andyqioe.OpalineDemo
+    t =     0.09s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.09s             Terminate io.github.andyqioe.OpalineDemo:12582
+    t =     2.34s             Setting up automation session
+    t =     5.46s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     8.45s Open io.github.andyqioe.OpalineDemo
+    t =     8.45s     Launch io.github.andyqioe.OpalineDemo
+    t =     8.45s         Terminate io.github.andyqioe.OpalineDemo:17661
+    t =     9.92s         Setting up automation session
+    t =    11.73s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.78s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    15.78s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.79s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+Resolve Package Graph
+    t =    15.94s     Check for interrupting elements affecting "Opaline" Application
+    t =    16.05s     Synthesize event
+
+    t =    16.50s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    18.77s Tap "Cuts" Button
+    t =    18.77s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    18.77s     Find the "Cuts" Button
+    t =    18.86s     Check for interrupting elements affecting "Cuts" Button
+    t =    18.93s     Synthesize event
+    t =    19.24s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+
+    t =    23.11s Tap "Add a cut" Button
+    t =    23.11s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    23.12s     Find the "Add a cut" Button
+    t =    23.26s     Check for interrupting elements affecting "Add a cut" Button
+    t =    23.39s     Synthesize event
+    t =    23.71s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+
+    t =    26.46s Tear Down
+Resolve Package Graph
+
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_large_text]' passed (26.740 seconds).
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_light_opal]' started.
+    t =     0.00s Start Test at 2026-12-25 05:58:45.931
+    t =     0.03s Set Up
+    t =     0.03s     Open io.github.andyqioe.OpalineDemo
+    t =     0.03s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.03s             Terminate io.github.andyqioe.OpalineDemo:17968
+    t =     1.56s             Setting up automation session
+    t =     3.36s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.38s Tap "Opal" Button
+    t =     5.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.38s     Find the "Opal" Button
+    t =     5.76s     Check for interrupting elements affecting "Opal" Button
+    t =     5.83s     Synthesize event
+    t =     6.19s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.39s Tap "Light opal" Button
+    t =     7.39s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.43s     Find the "Light opal" Button
+    t =     7.64s     Check for interrupting elements affecting "Light opal" Button
+    t =     7.73s     Synthesize event
+    t =     8.08s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    11.09s Tap "Tune the lens" Button
+    t =    11.09s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    11.11s     Find the "Tune the lens" Button
+    t =    11.24s     Check for interrupting elements affecting "Tune the lens" Button
+    t =    11.31s     Synthesize event
+    t =    11.62s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+
+    t =    13.61s Tap "Done" Button
+    t =    13.61s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.61s     Find the "Done" Button
+Resolve Package Graph
+    t =    13.81s     Check for interrupting elements affecting "Done" Button
+
+    t =    13.91s     Synthesize event
+    t =    14.23s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.00s Tap "Cuts" Button
+    t =    15.00s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.01s     Find the "Cuts" Button
+    t =    15.04s     Check for interrupting elements affecting "diamond" Button
+    t =    15.11s     Synthesize event
+    t =    15.41s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    19.18s Tap "Actions for Night vein 2" Button
+    t =    19.18s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    19.19s     Find the "Actions for Night vein 2" Button
+    t =    19.35s     Check for interrupting elements affecting "Actions for Night vein 2" Button
+    t =    19.43s     Synthesize event
+    t =    19.74s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+
+    t =    22.30s Tap Target Application 'io.github.andyqioe.OpalineDemo'[0.50, 0.70]
+    t =    22.30s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    22.31s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+Resolve Package Graph
+    t =    22.38s     Check for interrupting elements affecting "Opaline" Application
+
+    t =    22.46s     Synthesize event
+    t =    22.46s         Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    22.51s         Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    22.57s         Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =    22.93s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    24.43s Tap "Add a cut" Button
+    t =    24.43s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    24.44s     Find the "Add a cut" Button
+    t =    24.60s     Check for interrupting elements affecting "Add a cut" Button
+    t =    24.72s     Synthesize event
+    t =    25.03s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =    27.77s Tap "Add the cut" Button
+    t =    27.77s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    27.80s     Find the "Add the cut" Button
+    t =    28.13s     Check for interrupting elements affecting "Add the cut" Button
+    t =    28.26s     Synthesize event
+
+    t =    28.62s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =    33.93s Tap "Cancel" Button
+    t =    33.94s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    33.96s     Find the "Cancel" Button
+    t =    34.50s     Check for interrupting elements affecting "Cancel" Button
+    t =    34.75s     Synthesize event
+    t =    35.65s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    36.19s Tap "Light" Button
+    t =    36.19s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    36.52s     Find the "Light" Button
+    t =    36.67s     Check for interrupting elements affecting "sun.max" Button
+    t =    36.79s     Synthesize event
+    t =    37.12s     Wait for io.github.andyqioe.OpalineDemo to idle
+
+    t =    41.38s Tap "Parts" Button
+    t =    41.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    41.40s     Find the "Parts" Button
+Resolve Package Graph
+    t =    44.08s     Check for interrupting elements affecting "magnifyingglass" Button
+    t =    44.26s     Synthesize event
+    t =    44.63s     Wait for io.github.andyqioe.OpalineDemo to idle
+
+    t =    48.86s Tap SearchField (First Match)
+    t =    48.86s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    48.87s     Find the SearchField (First Match)
+Resolve Package Graph
+    t =    49.18s     Check for interrupting elements affecting "Search the parts" SearchField
+    t =    49.38s     Synthesize event
+    t =    49.84s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    51.33s Type 'slid' into SearchField (First Match)
+    t =    51.33s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    51.43s     Find the SearchField (First Match)
+
+    t =    52.25s     Check for interrupting elements affecting "Search the parts" SearchField
+    t =    52.43s     Synthesize event
+    t =    52.74s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    55.27s Tear Down
+Resolve Package Graph
+
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_light_opal]' passed (55.682 seconds).
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_parts]' started.
+    t =     0.00s Start Test at 2026-12-25 05:59:41.616
+    t =     0.13s Set Up
+    t =     0.13s     Open io.github.andyqioe.OpalineDemo
+    t =     0.13s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.13s             Terminate io.github.andyqioe.OpalineDemo:18942
+    t =     3.90s             Setting up automation session
+    t =     6.32s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     8.52s Open io.github.andyqioe.OpalineDemo
+    t =     8.53s     Launch io.github.andyqioe.OpalineDemo
+    t =     8.53s         Terminate io.github.andyqioe.OpalineDemo:20118
+    t =    10.04s         Setting up automation session
+    t =    11.69s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.59s Tap "Parts" Button
+    t =    13.59s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.60s     Find the "Parts" Button
+    t =    13.93s     Check for interrupting elements affecting "Parts" Button
+    t =    14.00s     Synthesize event
+    t =    14.33s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    16.27s Find the "Button" Button
+    t =    16.40s Tap "Button" Button
+    t =    16.40s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    16.40s     Find the "Button" Button
+    t =    16.49s     Check for interrupting elements affecting "Button" Button
+    t =    16.55s     Synthesize event
+    t =    16.85s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    19.72s Open io.github.andyqioe.OpalineDemo
+    t =    19.72s     Launch io.github.andyqioe.OpalineDemo
+    t =    19.72s         Terminate io.github.andyqioe.OpalineDemo:20294
+Resolve Package Graph
+    t =    21.43s         Setting up automation session
+
+    t =    23.12s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    25.15s Tap "Parts" Button
+    t =    25.15s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    25.17s     Find the "Parts" Button
+    t =    25.45s     Check for interrupting elements affecting "Parts" Button
+    t =    25.51s     Synthesize event
+    t =    25.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    28.12s Find the "Menu" Button
+    t =    28.33s Tap "Menu" Button
+    t =    28.33s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    28.33s     Find the "Menu" Button
+    t =    28.49s     Check for interrupting elements affecting "Menu" Button
+    t =    28.57s     Synthesize event
+    t =    28.88s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.81s Tap "Actions" Button
+    t =    29.81s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.82s     Find the "Actions" Button
+    t =    30.00s     Check for interrupting elements affecting "Actions" Button
+    t =    30.12s     Synthesize event
+    t =    30.49s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    33.70s Open io.github.andyqioe.OpalineDemo
+    t =    33.70s     Launch io.github.andyqioe.OpalineDemo
+    t =    33.70s         Terminate io.github.andyqioe.OpalineDemo:20585
+Resolve Package Graph
+
+    t =    35.10s         Setting up automation session
+    t =    36.89s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    38.86s Tap "Parts" Button
+    t =    38.86s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    38.87s     Find the "Parts" Button
+    t =    39.16s     Check for interrupting elements affecting "Parts" Button
+    t =    39.21s     Synthesize event
+    t =    39.54s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    41.85s Find the "Alert" Button
+    t =    41.99s Tap "Alert" Button
+    t =    41.99s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    41.99s     Find the "Alert" Button
+    t =    42.12s     Check for interrupting elements affecting "Alert" Button
+    t =    42.21s     Synthesize event
+    t =    42.54s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    43.47s Tap "Remove this cut" Button
+    t =    43.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    43.48s     Find the "Remove this cut" Button
+    t =    43.65s     Check for interrupting elements affecting "Remove this cut" Button
+    t =    43.76s     Synthesize event
+    t =    44.11s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    46.90s Open io.github.andyqioe.OpalineDemo
+    t =    46.90s     Launch io.github.andyqioe.OpalineDemo
+    t =    46.90s         Terminate io.github.andyqioe.OpalineDemo:21463
+Resolve Package Graph
+
+    t =    48.48s         Setting up automation session
+    t =    50.42s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    52.49s Tap "Parts" Button
+    t =    52.49s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    52.50s     Find the "Parts" Button
+    t =    53.00s     Check for interrupting elements affecting "Parts" Button
+    t =    53.06s     Synthesize event
+    t =    53.37s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    55.20s Find the "Switch" Button
+    t =    55.47s Tap "Switch" Button
+    t =    55.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    55.48s     Find the "Switch" Button
+    t =    55.58s     Check for interrupting elements affecting "Switch" Button
+    t =    55.66s     Synthesize event
+    t =    55.98s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    58.79s Open io.github.andyqioe.OpalineDemo
+    t =    58.79s     Launch io.github.andyqioe.OpalineDemo
+    t =    58.79s         Terminate io.github.andyqioe.OpalineDemo:21972
+Resolve Package Graph
+
+    t =    60.66s         Setting up automation session
+    t =    62.45s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    64.46s Tap "Parts" Button
+    t =    64.46s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    64.50s     Find the "Parts" Button
+    t =    64.90s     Check for interrupting elements affecting "Parts" Button
+    t =    64.97s     Synthesize event
+    t =    65.28s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    67.59s Find the "Checkbox" Button
+    t =    67.86s Tap "Checkbox" Button
+    t =    67.86s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    67.87s     Find the "Checkbox" Button
+    t =    68.07s     Check for interrupting elements affecting "Checkbox" Button
+    t =    68.16s     Synthesize event
+    t =    68.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    71.26s Open io.github.andyqioe.OpalineDemo
+    t =    71.26s     Launch io.github.andyqioe.OpalineDemo
+    t =    71.26s         Terminate io.github.andyqioe.OpalineDemo:22241
+Resolve Package Graph
+
+    t =    72.96s         Setting up automation session
+    t =    74.77s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    77.04s Tap "Parts" Button
+    t =    77.04s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    77.12s     Find the "Parts" Button
+    t =    77.78s     Check for interrupting elements affecting "Parts" Button
+    t =    78.24s     Synthesize event
+    t =    78.73s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    81.26s Find the "Segments" Button
+    t =    81.63s Tap "Segments" Button
+    t =    81.63s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    81.64s     Find the "Segments" Button
+    t =    81.79s     Check for interrupting elements affecting "Segments" Button
+    t =    81.84s     Synthesize event
+    t =    82.15s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    84.98s Open io.github.andyqioe.OpalineDemo
+    t =    84.98s     Launch io.github.andyqioe.OpalineDemo
+    t =    84.98s         Terminate io.github.andyqioe.OpalineDemo:22767
+Resolve Package Graph
+
+    t =    86.56s         Setting up automation session
+    t =    88.40s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    90.61s Tap "Parts" Button
+    t =    90.62s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    90.62s     Find the "Parts" Button
+    t =    90.99s     Check for interrupting elements affecting "Parts" Button
+    t =    91.04s     Synthesize event
+    t =    91.37s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    93.65s Find the "Radio group" Button
+    t =    93.84s Tap "Radio group" Button
+    t =    93.84s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    93.85s     Find the "Radio group" Button
+    t =    94.02s     Check for interrupting elements affecting "Radio group" Button
+    t =    94.09s     Synthesize event
+    t =    94.41s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    97.22s Open io.github.andyqioe.OpalineDemo
+    t =    97.22s     Launch io.github.andyqioe.OpalineDemo
+    t =    97.22s         Terminate io.github.andyqioe.OpalineDemo:23085
+Resolve Package Graph
+
+    t =    98.76s         Setting up automation session
+    t =   100.60s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   102.65s Tap "Parts" Button
+    t =   102.65s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   102.68s     Find the "Parts" Button
+    t =   103.15s     Check for interrupting elements affecting "Parts" Button
+    t =   103.31s     Synthesize event
+    t =   103.77s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   106.11s Find the "Slider" Button
+    t =   107.98s Tap "Slider" Button
+    t =   107.98s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   107.99s     Find the "Slider" Button
+    t =   108.61s     Check for interrupting elements affecting "Slider" Button
+    t =   108.84s     Synthesize event
+    t =   109.22s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   111.99s Open io.github.andyqioe.OpalineDemo
+    t =   111.99s     Launch io.github.andyqioe.OpalineDemo
+    t =   111.99s         Terminate io.github.andyqioe.OpalineDemo:23486
+Resolve Package Graph
+
+    t =   113.60s         Setting up automation session
+    t =   115.31s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   117.25s Tap "Parts" Button
+    t =   117.25s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   117.26s     Find the "Parts" Button
+    t =   117.80s     Check for interrupting elements affecting "Parts" Button
+    t =   118.02s     Synthesize event
+    t =   118.37s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   120.65s Find the "Stepper" Button
+    t =   121.83s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   121.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   121.84s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   121.92s     Check for interrupting elements affecting "Opaline" Application
+    t =   122.01s     Synthesize event
+    t =   122.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   124.86s Tap "Stepper" Button
+    t =   124.86s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   124.87s     Find the "Stepper" Button
+    t =   125.30s     Check for interrupting elements affecting "Stepper" Button
+    t =   125.40s     Synthesize event
+    t =   125.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   128.60s Open io.github.andyqioe.OpalineDemo
+    t =   128.60s     Launch io.github.andyqioe.OpalineDemo
+    t =   128.60s         Terminate io.github.andyqioe.OpalineDemo:23845
+Resolve Package Graph
+
+    t =   130.53s         Setting up automation session
+    t =   131.80s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   133.69s Tap "Parts" Button
+    t =   133.69s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   133.70s     Find the "Parts" Button
+    t =   134.04s     Check for interrupting elements affecting "Parts" Button
+    t =   134.11s     Synthesize event
+    t =   134.42s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   136.43s Find the "Field" Button
+    t =   136.71s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   136.71s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   136.74s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   136.79s     Check for interrupting elements affecting "Opaline" Application
+    t =   136.84s     Synthesize event
+    t =   137.31s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   139.49s Tap "Field" Button
+    t =   139.49s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   139.50s     Find the "Field" Button
+    t =   139.75s     Check for interrupting elements affecting "Field" Button
+    t =   139.90s     Synthesize event
+    t =   140.24s     Wait for io.github.andyqioe.OpalineDemo to idle
+Resolve Package Graph
+    t =   143.14s Open io.github.andyqioe.OpalineDemo
+    t =   143.14s     Launch io.github.andyqioe.OpalineDemo
+    t =   143.14s         Terminate io.github.andyqioe.OpalineDemo:24455
+
+    t =   144.70s         Setting up automation session
+    t =   146.41s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   148.38s Tap "Parts" Button
+    t =   148.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   148.39s     Find the "Parts" Button
+    t =   148.77s     Check for interrupting elements affecting "Parts" Button
+    t =   148.83s     Synthesize event
+    t =   149.14s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   151.02s Find the "Combobox" Button
+    t =   151.25s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   151.25s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   151.26s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   151.33s     Check for interrupting elements affecting "Opaline" Application
+    t =   151.39s     Synthesize event
+    t =   151.81s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   153.38s Tap "Combobox" Button
+    t =   153.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   153.50s     Find the "Combobox" Button
+    t =   153.72s     Check for interrupting elements affecting "Combobox" Button
+    t =   153.97s     Synthesize event
+    t =   154.33s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   157.26s Open io.github.andyqioe.OpalineDemo
+    t =   157.26s     Launch io.github.andyqioe.OpalineDemo
+    t =   157.26s         Terminate io.github.andyqioe.OpalineDemo:25007
+Resolve Package Graph
+
+    t =   158.74s         Setting up automation session
+    t =   160.77s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   162.89s Tap "Parts" Button
+    t =   162.89s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   162.89s     Find the "Parts" Button
+    t =   163.27s     Check for interrupting elements affecting "Parts" Button
+    t =   163.33s     Synthesize event
+    t =   163.65s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   165.98s Find the "Badge" Button
+    t =   166.19s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   166.19s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   166.21s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   166.27s     Check for interrupting elements affecting "Opaline" Application
+    t =   166.33s     Synthesize event
+    t =   166.80s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   168.94s Tap "Badge" Button
+    t =   168.94s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   168.94s     Find the "Badge" Button
+    t =   169.41s     Check for interrupting elements affecting "Badge" Button
+    t =   169.61s     Synthesize event
+    t =   169.98s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   172.89s Open io.github.andyqioe.OpalineDemo
+    t =   172.90s     Launch io.github.andyqioe.OpalineDemo
+    t =   172.90s         Terminate io.github.andyqioe.OpalineDemo:25481
+Resolve Package Graph
+    t =   174.62s         Setting up automation session
+
+    t =   176.67s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   178.73s Tap "Parts" Button
+    t =   178.73s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   178.74s     Find the "Parts" Button
+    t =   179.13s     Check for interrupting elements affecting "Parts" Button
+    t =   179.18s     Synthesize event
+    t =   179.53s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   181.90s Find the "Progress" Button
+    t =   182.18s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   182.18s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   182.20s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   182.26s     Check for interrupting elements affecting "Opaline" Application
+    t =   182.32s     Synthesize event
+    t =   182.76s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   184.91s Tap "Progress" Button
+    t =   184.91s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   184.92s     Find the "Progress" Button
+    t =   185.24s     Check for interrupting elements affecting "Progress" Button
+    t =   185.30s     Synthesize event
+    t =   185.62s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   188.42s Open io.github.andyqioe.OpalineDemo
+    t =   188.42s     Launch io.github.andyqioe.OpalineDemo
+    t =   188.42s         Terminate io.github.andyqioe.OpalineDemo:26109
+Resolve Package Graph
+
+    t =   190.22s         Setting up automation session
+    t =   191.91s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   193.95s Tap "Parts" Button
+    t =   193.95s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   193.98s     Find the "Parts" Button
+    t =   194.44s     Check for interrupting elements affecting "Parts" Button
+    t =   194.53s     Synthesize event
+    t =   194.84s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   197.22s Find the "Toast" Button
+    t =   197.64s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   197.64s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   197.64s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   197.77s     Check for interrupting elements affecting "Opaline" Application
+    t =   197.87s     Synthesize event
+    t =   198.30s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   200.48s Tap "Toast" Button
+    t =   200.48s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   200.49s     Find the "Toast" Button
+    t =   200.80s     Check for interrupting elements affecting "Toast" Button
+    t =   201.01s     Synthesize event
+    t =   201.42s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   202.35s Tap "Remove a cut" Button
+    t =   202.35s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   203.39s     Find the "Remove a cut" Button
+    t =   203.54s     Check for interrupting elements affecting "Remove a cut" Button
+    t =   203.64s     Synthesize event
+    t =   203.96s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   206.57s Open io.github.andyqioe.OpalineDemo
+    t =   206.57s     Launch io.github.andyqioe.OpalineDemo
+    t =   206.57s         Terminate io.github.andyqioe.OpalineDemo:26435
+Resolve Package Graph
+    t =   208.61s         Setting up automation session
+
+    t =   210.42s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   212.56s Tap "Parts" Button
+    t =   212.56s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   212.57s     Find the "Parts" Button
+    t =   213.03s     Check for interrupting elements affecting "Parts" Button
+    t =   213.15s     Synthesize event
+    t =   213.47s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   215.38s Find the "Pane" Button
+    t =   216.13s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   216.13s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   216.13s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   216.22s     Check for interrupting elements affecting "Opaline" Application
+    t =   216.32s     Synthesize event
+    t =   216.79s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   219.65s Tap "Pane" Button
+    t =   219.65s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   219.66s     Find the "Pane" Button
+    t =   220.10s     Check for interrupting elements affecting "Pane" Button
+    t =   220.27s     Synthesize event
+    t =   220.59s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   223.42s Open io.github.andyqioe.OpalineDemo
+    t =   223.42s     Launch io.github.andyqioe.OpalineDemo
+    t =   223.42s         Terminate io.github.andyqioe.OpalineDemo:26753
+Resolve Package Graph
+
+    t =   226.26s         Setting up automation session
+    t =   226.78s         Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   228.82s Tap "Parts" Button
+    t =   228.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   228.84s     Find the "Parts" Button
+    t =   229.38s     Check for interrupting elements affecting "Parts" Button
+    t =   229.44s     Synthesize event
+    t =   229.78s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   232.06s Find the "Lens" Button
+    t =   232.53s Swipe up Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   232.53s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   232.54s     Find the Target Application 'io.github.andyqioe.OpalineDemo'
+    t =   232.65s     Check for interrupting elements affecting "Opaline" Application
+    t =   232.72s     Synthesize event
+    t =   233.15s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   235.26s Tap "Lens" Button
+    t =   235.26s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   235.48s     Find the "Lens" Button
+    t =   235.99s     Check for interrupting elements affecting "Lens" Button
+    t =   236.12s     Synthesize event
+    t =   236.42s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =   239.30s Tear Down
+Resolve Package Graph
+
+Test Case '-[OpalineDemoUITests.ScreenshotTests test_parts]' passed (240.334 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-25 06:03:41.949.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 438.335 (438.342) seconds
+Test Suite 'OpalineDemoUITests.xctest' passed at 2026-12-25 06:03:41.950.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 438.335 (438.343) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 06:03:41.950.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 438.335 (438.344) seconds
+2026-12-25 06:04:32.973 xcodebuild[10641:33830] [MT] IDETestOperationsObserverDebug: 521.703 elapsed -- Testing started completed.
+2026-12-25 06:04:32.983 xcodebuild[10641:33830] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 06:04:32.983 xcodebuild[10641:33830] [MT] IDETestOperationsObserverDebug: 521.706 sec, +521.706 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-OpalineDemo-2026.12.25_05-55-46-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
