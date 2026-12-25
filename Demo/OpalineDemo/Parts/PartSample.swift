@@ -81,31 +81,29 @@ private struct AlertSample: View {
 }
 
 private struct SwitchSample: View {
-  @State private var _is_lit = true
-  @State private var _is_set = false
+  @State private var _probe = Probe()
 
   var body: some View {
-    VStack(spacing: Space.FIELD) {
-      Toggle("Follow the tilt of the device", isOn: $_is_lit)
-      Toggle("The cut is set", isOn: $_is_set)
+    @Bindable var probe = _probe
+    VStack {
+      ForEach($probe.items) { $item in Toggle(item.name, isOn: $item.is_on) }
+      Button("Remove the last") { withAnimation { _ = probe.items.removeLast() } }
     }
-    .type_style(.LABEL)
+    .toggleStyle(.switch)
     .pane()
   }
 }
 
 private struct CheckboxSample: View {
-  @State private var _has_origin = true
-  @State private var _has_weight = false
+  @State private var _probe = Probe()
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      Toggle("Show the origin", isOn: $_has_origin)
-      Toggle("Show the weight", isOn: $_has_weight)
+    @Bindable var probe = _probe
+    VStack {
+      ForEach($probe.items) { $item in Toggle(item.name, isOn: $item.is_on) }
+      Button("Remove the last") { withAnimation { _ = probe.items.removeLast() } }
     }
     .toggleStyle(CheckboxStyle())
-    .type_style(.LABEL)
-    .frame(maxWidth: .infinity, alignment: .leading)
     .pane()
   }
 }
@@ -136,19 +134,30 @@ private struct RadioSample: View {
 }
 
 private struct SliderSample: View {
-  @State private var _weight_ct = 4.2
+  @State private var _probe = Probe()
 
   var body: some View {
-    let text = _weight_ct.formatted(.number.precision(.fractionLength(2))) + " ct"
-    LabeledSlider(label: "Weight", text: text, value: $_weight_ct, range: 0.5...12).pane()
+    @Bindable var probe = _probe
+    VStack {
+      ForEach($probe.items) { $item in Text(item.name).contextMenu { Toggle("On", isOn: $item.is_on) } }
+      Button("Remove the last") { withAnimation { _ = probe.items.removeLast() } }
+    }
+    .type_style(.LABEL)
+    .pane()
   }
 }
 
 private struct StepperSample: View {
-  @State private var _count = 3
+  @State private var _probe = Probe()
 
   var body: some View {
-    Stepper("Facets: \(_count)", value: $_count, in: 1...12).type_style(.LABEL).pane()
+    @Bindable var probe = _probe
+    VStack {
+      ForEach($probe.items) { $item in ProbeRow(item: $item) }
+      Button("Remove the last") { withAnimation { _ = probe.items.removeLast() } }
+    }
+    .type_style(.LABEL)
+    .pane()
   }
 }
 
@@ -237,4 +246,11 @@ private struct LensSample: View {
     .accessibilityElement()
     .accessibilityLabel("Three pieces of glass")
   }
+}
+
+@MainActor @Observable private final class Probe { var items = [Item(name: "A"), Item(name: "B"), Item(name: "C")] }
+private struct Item: Identifiable { let id = UUID(); var name: String; var is_on = false }
+private struct ProbeRow: View {
+  @Binding var item: Item
+  var body: some View { Text(item.is_on ? "on" : item.name) }
 }

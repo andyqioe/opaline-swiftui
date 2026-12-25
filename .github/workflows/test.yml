@@ -2,13 +2,13 @@ name: Test
 
 on:
   push:
-    branches: [work]
+    branches: [probe]
 
 permissions:
   contents: write
 
 concurrency:
-  group: work
+  group: probe
   cancel-in-progress: true
 
 jobs:
@@ -17,10 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: shots, runner: macos-15, xcode: Xcode_26.3 }
-          - { name: bench, runner: macos-15, xcode: Xcode_26.3 }
-          - { name: access, runner: macos-15, xcode: Xcode_26.3 }
-          - { name: tablet, runner: macos-15, xcode: Xcode_26.3 }
+          - { name: probe, runner: macos-15, xcode: Xcode_26.3 }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
@@ -62,6 +59,7 @@ jobs:
             shots) run_tests $UI/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide ;;
             tablet) run_tests $UI/ScreenshotTests/test_wide ;;
             access) run_tests $UI/AccessTests ;;
+            probe) run_tests $UI/ProbeTests ;;
             bench)
               run_tests $UI/BenchTests
               xcodebuild test -scheme Opaline -derivedDataPath build -destination "id=$DEVICE" CODE_SIGNING_ALLOWED=NO > out/lib.log 2>&1
