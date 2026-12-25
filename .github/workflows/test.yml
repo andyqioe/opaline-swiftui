@@ -13,37 +13,55 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: lib, device: iPhone 17 Pro, args: -scheme Opaline }
-          - { name: bench, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/BenchTests" }
-          - { name: access, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/AccessTests" }
-          - { name: shots, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
-          - { name: tablet, device: iPad Air 11-inch (M3), args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
+          - { name: new, runner: macos-26, xcode: Xcode_26.6 }
+          - { name: old, runner: macos-15, xcode: Xcode_26.3 }
     name: ${{ matrix.name }}
-    runs-on: macos-15
-    timeout-minutes: 40
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
     env:
-      DEVICE: ${{ matrix.device }}
-      ARGS: ${{ matrix.args }}
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/${{ matrix.xcode }}.app/Contents/Developer
+      BRANCH: ci_${{ matrix.name }}
+      TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
-      - name: Build
+      - name: Build and test
         run: |
+          set +e
           mkdir -p out/shots
-          xcrun simctl boot "$DEVICE" || true
-          xcodebuild build-for-testing $ARGS -destination "platform=iOS Simulator,name=$DEVICE" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
-      - name: Test
-        run: |
-          xcrun simctl bootstatus "$DEVICE" -b
-          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building $ARGS -destination "platform=iOS Simulator,name=$DEVICE" \
-            -derivedDataPath build -parallel-testing-enabled NO ${{ matrix.tests }} > out/test.log 2>&1
-      - name: Save the output on a branch
-        if: always()
-        run: |
-          grep -E "error:|warning:" out/build.log | sort -u | head -200 > out/errors.log || true
-          cd out && ls -la . shots
-          git init -q -b "ci_${{ matrix.name }}" && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Output of run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci_${{ matrix.name }}"
+          find_device() {
+            xcrun simctl list devices available -j | python3 -c "import json, sys; d = json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'] == sys.argv[1]][-1])" "$1"
+          }
+          save() {
+            grep -hE "error:|warning:" out/build*.log | sort -u | head -200 > out/errors.log
+            rm -rf /tmp/save && cp -R out /tmp/save && git -C /tmp/save init -q -b "$BRANCH" && git -C /tmp/save add -A
+            git -C /tmp/save -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Output of run $GITHUB_RUN_ID, $1"
+            git -C /tmp/save push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "$BRANCH"
+          }
+          start_device() {
+            xcrun simctl bootstatus "$1" -b > /dev/null
+            xcrun simctl status_bar "$1" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          }
+          DEMO="-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -derivedDataPath build"
+          run_tests() {
+            local name="$1" device="$2"; shift 2
+            TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building $DEMO -destination "id=$device" -parallel-testing-enabled NO "$@" > "out/$name.log" 2>&1
+            echo "$name: $?" | tee -a out/status.log
+            save "$name"
+          }
+          PHONE=$(find_device "iPhone 17 Pro"); TABLET=$(find_device "iPad Pro 11-inch (M5)")
+          { xcodebuild -version; echo "$PHONE $TABLET"; } | tee out/tools.log
+          (xcrun simctl boot "$PHONE" || true) &
+          xcodebuild build-for-testing $DEMO -destination "id=$PHONE" CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
+          echo "build: $?" | tee -a out/status.log
+          save build
+          start_device "$PHONE"
+          run_tests shots "$PHONE" -only-testing:OpalineDemoUITests/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide
+          run_tests bench "$PHONE" -only-testing:OpalineDemoUITests/BenchTests
+          xcodebuild test -scheme Opaline -derivedDataPath build -destination "id=$PHONE" CODE_SIGNING_ALLOWED=NO > out/lib.log 2>&1
+          echo "lib: $?" | tee -a out/status.log
+          save lib
+          run_tests access "$PHONE" -only-testing:OpalineDemoUITests/AccessTests
+          xcrun simctl shutdown "$PHONE"
+          start_device "$TABLET"
+          run_tests tablet "$TABLET" -only-testing:OpalineDemoUITests/ScreenshotTests/test_wide
+          ! grep -v ": 0" out/status.log
