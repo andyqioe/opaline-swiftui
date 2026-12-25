@@ -185,6 +185,7 @@ The tests run in the simulator. Not tested: a real iPhone, and VoiceOver.
 | SF Symbols for the icons | Each iPhone has them, and they follow the size and the weight of the text. |
 | Geologica for the content, the system font in bars, segments and alerts | SwiftUI has no property for the font of these controls. |
 | Text on glass has a contrast of 4.5:1 or more | A person must be able to read all text. |
+| A class with `@Observable` for each cut of the demo | When you remove an element of an array, a `Toggle` with a binding to this element stops the app. This is a fault of SwiftUI: it also occurs with the standard switch. |
 | Names in snake_case | Only the names of Apple keep their style. |
 
 ## Licenses
