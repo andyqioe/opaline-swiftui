@@ -13,8 +13,8 @@ public enum Palette {
 
   // MARK: Controls
 
-  /// The primary action, the selected mark, and the part of a track that is full. White text on it is readable.
-  public static let ACCENT = _make_color(light: 0x4A35_D9FF, dark: 0x5A46_EEFF)
+  // The accent color is in the asset catalog of the app. README.md has its values.
+
   /// An action that removes something. White text on it is readable.
   public static let REMOVE = _make_color(light: 0xCF25_50FF, dark: 0xC62A_52FF)
 

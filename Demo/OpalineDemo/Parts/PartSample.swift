@@ -34,8 +34,11 @@ private struct ButtonSample: View {
       VStack(spacing: Space.FIELD) {
         Button("Save the cut", systemImage: "checkmark") {}.buttonStyle(.glassProminent)
         Button("Add a cut", systemImage: "plus") {}.buttonStyle(.glass)
-        Button("Turn the stone") {}.buttonStyle(.glass(.clear))
         Button("Remove", systemImage: "trash", role: .destructive) {}.buttonStyle(.glassProminent).tint(Palette.REMOVE)
+        Button("Turn the stone", systemImage: "rotate.3d") {}
+          .buttonStyle(.glass)
+          .buttonBorderShape(.circle)
+          .labelStyle(.iconOnly)
       }
     }
     .controlSize(.large)
@@ -90,11 +93,13 @@ private struct SwitchSample: View {
 }
 
 private struct CheckboxSample: View {
-  @State private var _cuts = Cut.SAMPLES
+  @State private var _has_origin = true
+  @State private var _has_weight = false
 
   var body: some View {
-    VStack(alignment: .leading, spacing: Space.FIELD) {
-      ForEach($_cuts) { $cut in Toggle(cut.name, isOn: $cut.is_set) }
+    VStack(alignment: .leading, spacing: 0) {
+      Toggle("Show the origin", isOn: $_has_origin)
+      Toggle("Show the weight", isOn: $_has_weight)
     }
     .toggleStyle(CheckboxStyle())
     .type_style(.LABEL)
@@ -122,16 +127,9 @@ private struct RadioSample: View {
   @State private var _origin = Cut.ORIGINS[0]
 
   var body: some View {
-    List {
-      Picker("Origin", selection: $_origin) {
-        ForEach(Cut.ORIGINS, id: \.self) { origin in Text(origin) }
-      }
-      .pickerStyle(.inline)
-      .listRowBackground(Rectangle().fill(.ultraThinMaterial))
-      .listRowSeparatorTint(Palette.LINE)
-    }
-    .scrollContentBackground(.hidden)
-    .scrollBounceBehavior(.basedOnSize)
+    RadioGroup("Origin", selection: $_origin, values: Cut.ORIGINS) { origin in Text(origin) }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .pane()
   }
 }
 

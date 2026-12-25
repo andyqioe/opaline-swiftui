@@ -32,21 +32,20 @@ struct CutsPage: View {
   }
 
   private var _list: some View {
-    @Bindable var bench = _bench
-    let set_count = bench.cuts.count(where: \.is_set)
+    let cuts = _bench.cuts
+    let set_count = cuts.count(where: \.is_set)
     return VStack(alignment: .leading, spacing: Space.LABEL) {
       Text("Cutting list").type_style(.TITLE).accessibilityAddTraits(.isHeader)
-      ProgressView(
-        "\(set_count) of \(bench.cuts.count) set", value: Double(set_count), total: Double(max(1, bench.cuts.count)))
+      ProgressView("\(set_count) of \(cuts.count) set", value: Double(set_count), total: Double(max(1, cuts.count)))
         .type_style(.NOTE)
-      ForEach($bench.cuts) { $cut in
-        if cut.id != bench.cuts.first?.id { Divider() }
-        CutRow(cut: $cut) {
+      ForEach(cuts) { cut in
+        if cut.id != cuts.first?.id { Divider() }
+        CutRow(cut: cut) {
           _old_cut = cut
           _is_asking = true
         }
       }
-      if bench.cuts.isEmpty { Text("The list is empty. Add a cut.") }
+      if cuts.isEmpty { Text("The list is empty. Add a cut.") }
     }
     .frame(maxWidth: 560)
     .pane()

@@ -43,7 +43,7 @@ struct CutForm: View {
       .toolbar {
         ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .close) { _dismiss() } }
         ToolbarItem(placement: .confirmationAction) {
-          Button("Add the cut", role: .confirm, action: _send_cut).tint(Palette.ACCENT)
+          Button("Add the cut", role: .confirm, action: _send_cut)
         }
       }
     }

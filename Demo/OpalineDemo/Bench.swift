@@ -12,7 +12,7 @@ final class Bench {
   var aperture = Bench.REST_APERTURE
   var light_angle = 0.0
   var lens = LensSetup()
-  var cuts = Cut.SAMPLES
+  var cuts = Cut.make_samples()
 }
 
 struct LensSetup: Equatable {

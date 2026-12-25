@@ -45,9 +45,9 @@ extension View {
     modifier(TypeStyling(style.metrics))
   }
 
-  /// Gives a view the text and the accent color of Opaline. Put it at the root of the app.
+  /// Gives a view the text and the switches of Opaline. Put it at the root of the app.
   public func opaline_theme() -> some View {
-    type_style(.BODY).tint(Palette.ACCENT)
+    type_style(.BODY).toggleStyle(AccentSwitchStyle())
   }
 
   /// The title of a sheet, in the middle of its bar.

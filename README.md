@@ -121,12 +121,7 @@ The renderer has three passes:
 
 ## Change the code
 
-Open `Demo/OpalineDemo.xcodeproj` in Xcode and run the app. To run all tests:
-
-```sh
-xcodebuild test -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
-```
+Open `Demo/OpalineDemo.xcodeproj` in Xcode and run the app.
 
 | Path | Function |
 | --- | --- |
@@ -137,6 +132,24 @@ xcodebuild test -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
 | `Sources/Opaline/Theme/` | Colors, type and distances. |
 | `Demo/` | The demo app and its UI tests. |
 | `Tests/` | The tests of the library. |
+
+### Tests
+
+```sh
+DEVICE='platform=iOS Simulator,name=iPhone 17 Pro'
+xcodebuild test -scheme Opaline -destination "$DEVICE"
+xcodebuild test -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DEVICE"
+```
+
+| File | Function |
+| --- | --- |
+| `StoneTests` | Draws the stone with Metal and reads the pixels: both opals, the focus, the light and a lens. It also makes sure that a stone at rest uses no GPU time. |
+| `SpectrumTests`, `ThemeTests` | The color of each wavelength, the font, and the contrast of the text. |
+| `BenchTests` | Uses the demo app as a person does. |
+| `AccessTests` | Runs the accessibility audit of Xcode on each page. |
+| `ScreenshotTests` | Takes the pictures of this file. Set `TEST_RUNNER_SHOTS_DIR` to a folder. |
+
+The tests run in the simulator. Not tested: a real iPhone, and VoiceOver.
 
 ### Decisions
 

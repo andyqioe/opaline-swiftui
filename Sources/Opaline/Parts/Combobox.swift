@@ -20,7 +20,7 @@ public struct Combobox: View {
           Button(value) { _text = value }
         }
       } label: {
-        Image(systemName: "chevron.up.chevron.down").frame(width: 44, height: 44)
+        Image(systemName: "chevron.up.chevron.down").foregroundStyle(Palette.INK_SOFT).frame(width: 44, height: 44)
       }
       .accessibilityLabel(_title)
     }

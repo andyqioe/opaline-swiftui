@@ -27,7 +27,7 @@ struct TuneSheet: View {
             .disabled(bench.lens == LensSetup())
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("Done", role: .confirm) { _dismiss() }.tint(Palette.ACCENT)
+          Button("Done", role: .confirm) { _dismiss() }
         }
       }
     }

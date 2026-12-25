@@ -37,14 +37,9 @@ struct LensPage: View {
         .type_style(.TITLE)
         .accessibilityAddTraits(.isHeader)
       Text("Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein.")
-      HStack(spacing: Space.CONTROL) {
-        Button("Tune the lens", systemImage: "slider.horizontal.3") {
-          _place = RoundLens.ON_VEIN  // The sheet does not cover the lens there.
-          _is_tuning = true
-        }
-        .buttonStyle(.borderedProminent)
-        Button("See the cuts", action: open_cuts)
-          .buttonStyle(.bordered)
+      ViewThatFits(in: .horizontal) {
+        HStack(spacing: Space.CONTROL) { _buttons }
+        VStack(alignment: .leading, spacing: Space.CONTROL) { _buttons }
       }
       .type_style(.LABEL)
       .buttonBorderShape(.capsule)
@@ -52,5 +47,16 @@ struct LensPage: View {
     }
     .frame(maxWidth: 480, alignment: .leading)
     .pane()
+  }
+
+  @ViewBuilder private var _buttons: some View {
+    Button("Tune the lens", systemImage: "slider.horizontal.3") {
+      _place = RoundLens.ON_VEIN  // The sheet does not cover the lens there.
+      _is_tuning = true
+    }
+    .buttonStyle(.borderedProminent)
+    Button("See the cuts", action: open_cuts)
+      .buttonStyle(.bordered)
+      .tint(.primary)
   }
 }

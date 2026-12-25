@@ -62,6 +62,15 @@ final class BenchTests: XCTestCase {
     XCTAssertTrue(row.waitForExistence(timeout: 5))
   }
 
+  func test_select_origin() {
+    _app.open_page("Parts")
+    _app.buttons["Radio group"].tap()
+    XCTAssertTrue(_app.buttons["Queensland"].isSelected)
+    _app.buttons["Wollo"].tap()
+    XCTAssertTrue(_app.buttons["Wollo"].isSelected)
+    XCTAssertFalse(_app.buttons["Queensland"].isSelected)
+  }
+
   func test_find_part() {
     _app.open_page("Parts")
     _app.searchFields.firstMatch.tap()

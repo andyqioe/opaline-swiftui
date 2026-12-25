@@ -18,11 +18,9 @@ struct ThemeTests {
     #expect(axes[Typeface.SHARPNESS_AXIS] ?? 0 == metrics.sharpness)
   }
 
-  @Test("White text on the accent and on the remove color is readable", arguments: [Palette.ACCENT, Palette.REMOVE])
-  func shows_white_text(ground: Color) {
-    for theme in [ColorScheme.light, .dark] {
-      #expect(_find_contrast(.white, ground, theme) >= 4.5)
-    }
+  @Test("White text on the remove color is readable", arguments: [ColorScheme.light, .dark])
+  func shows_white_text(theme: ColorScheme) {
+    #expect(_find_contrast(.white, Palette.REMOVE, theme) >= 4.5)
   }
 
   @Test(
