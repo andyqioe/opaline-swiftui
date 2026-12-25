@@ -1,0 +1,580 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -scheme Opaline -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-12-25 04:43:02.206 xcodebuild[1299:7401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'Opaline' in project 'Opaline'
+        ➜ Explicit dependency on target 'Opaline' in project 'Opaline'
+        ➜ Explicit dependency on target 'Opaline_Opaline' in project 'Opaline'
+    Target 'OpalineTests' in project 'Opaline'
+        ➜ Explicit dependency on target 'Opaline' in project 'Opaline'
+    Target 'Opaline' in project 'Opaline'
+        ➜ Explicit dependency on target 'Opaline_Opaline' in project 'Opaline'
+    Target 'Opaline_Opaline' in project 'Opaline' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: afe1872638059f66e24f1f90a8e2f939
+Build description path: /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/XCBuildData/afe1872638059f66e24f1f90a8e2f939.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+CreateBuildDirectory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-create-build-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/empty-Opaline_Opaline.plist (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/empty-Opaline_Opaline.plist
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Opaline_Opaline.DependencyStaticMetadataFileList (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Opaline_Opaline.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Opaline_Opaline.DependencyMetadataFileList (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Opaline_Opaline.DependencyMetadataFileList
+
+MkDir /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /bin/mkdir -p /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyStaticMetadataFileList (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/empty-OpalineTests.plist (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/empty-OpalineTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyMetadataFileList (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_const_extract_protocols.json (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftConstValuesFileList (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.LinkFileList (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-OutputFileMap.json (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.modulemap (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyStaticMetadataFileList (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyMetadataFileList (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_const_extract_protocols.json (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftConstValuesFileList (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.LinkFileList (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-OutputFileMap.json (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/resource_bundle_accessor.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    write-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/resource_bundle_accessor.swift
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Opaline.modulemap /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.modulemap (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.modulemap /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+MkDir /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /bin/mkdir -p /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest
+
+ProcessInfoPlistFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/Info.plist /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/empty-Opaline_Opaline.plist (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-infoPlistUtility /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/empty-Opaline_Opaline.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/Info.plist
+
+CpResource /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/OFL.txt /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Fonts/OFL.txt (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Fonts/OFL.txt /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle
+
+CpResource /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/Geologica.ttf /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Fonts/Geologica.ttf (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Fonts/Geologica.ttf /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle
+
+CompileMetalFile /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/light.metal (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain/usr/bin/metal -c -target air64-apple-ios26.0-simulator -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fmetal-math-mode\=fast -fmetal-math-fp32-functions\=fast -serialize-diagnostics /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/light.dia -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/light.air -MMD -MT dependencies -MF /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/light.dat /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/light.metal
+
+CompileMetalFile /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/lens.metal (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain/usr/bin/metal -c -target air64-apple-ios26.0-simulator -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fmetal-math-mode\=fast -fmetal-math-fp32-functions\=fast -serialize-diagnostics /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/lens.dia -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/lens.air -MMD -MT dependencies -MF /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/lens.dat /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/lens.metal
+
+CompileMetalFile /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/cover.metal (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain/usr/bin/metal -c -target air64-apple-ios26.0-simulator -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fmetal-math-mode\=fast -fmetal-math-fp32-functions\=fast -serialize-diagnostics /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/cover.dia -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/cover.air -MMD -MT dependencies -MF /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/cover.dat /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/cover.metal
+
+CompileMetalFile /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/carve.metal (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain/usr/bin/metal -c -target air64-apple-ios26.0-simulator -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fmetal-math-mode\=fast -fmetal-math-fp32-functions\=fast -serialize-diagnostics /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/carve.dia -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/carve.air -MMD -MT dependencies -MF /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/carve.dat /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Shaders/carve.metal
+
+SwiftDriver Opaline normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Opaline -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-Swift.h -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+MetalLink /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/default.metallib (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain/usr/bin/metal -target air64-apple-ios26.0-simulator -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle/default.metallib /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/carve.air /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/cover.air /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/lens.air /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline_Opaline.build/Metal/light.air
+
+RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle
+
+Touch /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle (in target 'Opaline_Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /usr/bin/touch -c /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_stddef-44GNNWCPXEAYNXI7LNHGN0VNZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/ptrcheck-37BEUIV71O5XKBCQG88WOYGUE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_SwiftConcurrencyShims-DSARFCDJ6JX18DFPA9BYJ4AY7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_stdbool-CE8U0NG765JW0L5ZO2HFEPRPY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/SwiftShims-DUNC6E2V4LXU7DKW8ZSMTFP8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/ptrauth-29E5EFA6UHCXWICAO73OIA6UQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/DeveloperToolsSupport-UPFGK5XA3KP9FQPIM731ELTZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_AvailabilityInternal-AO10N277LWEFDJE0N8869HDDX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_stdarg-4YHPFX2U77LHP6CHIXW2A7OM8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_float-7TEEI7BUJ1NNXLP93TRKDH1TN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_DarwinFoundation1-4DB5VJ2O8KSF3CIPOJILZ78L1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_limits-6IB55JUNQK6TESWEURM12KQIE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_DarwinFoundation2-5E5GR28OIKT8S6JLG811FRQ0A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_stdint-DUSEF1WD843OYM7397O6VA1JD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_tgmath-5QMSZ7PGYD6DCVBBX9RA4ADSV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/sys_types-DJ3OCSXCVTXSK2SHNP3KCY2SC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_stdatomic-E05HAZABI765RDDFOEAZAAPHO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_intrinsics-W30HLT274TBOBJR2PH6THKQH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_DarwinFoundation3-ERUMZ456I41E2WGK9OV6FVPIK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_Builtin_inttypes-6O15G4YMEP4UJ8VMQ7UKD9R05.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Darwin-84SD3L54P9GSM19Z7AOKFF15Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/simd-553CFDP2KXNI1YKM6D948FIRR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/MachO-EYK661WVMIB4RZJ7L1FBNMMGZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/ObjectiveC-5K2Q9K4WJ60E1T9BJDQBJHAGE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/os_object-ELOBZV7TO4P3XVT5PCB5CODUY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/os_workgroup-BT7XHP8JB70HSPLA7Y6WSN7ZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Spatial-ACMJPOR90B1R5438P734AHY2P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Dispatch-BOQXECOSFN4SZY7OFZ6WR47DA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreFoundation-DKOU6MRJDYEJ2QPBDHPKWUDRZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/XPC-3QZRNBH1LFKNCPSK5496DALWI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/os-NOSXF9RH3ZIM90KX8R6N28MB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CFNetwork-ALMDUX5VJJLRRTFRQP0IIPZ5F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Security-5NFURZKL8NM0BJK5VHNSGCP08.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreGraphics-925GC99OVVMAF6GRRZA3BWJSL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Foundation-D5AQ9H3KXOGUXLZSXF0E1IZ4V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/ImageIO-8QTIE6KYM7AGM20WHRQK1Z7AE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreText-7QWRW5GHNCD435HKUQB2UEQV9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/ModelIO-4GZN7TV7PS3V8UVW3W6AYT20L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Accessibility-D7D6J18SU1ACXWHJ8MN5KE7FP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/OSLog-67ZQ34T5G6CZJ93OGDCE9BCDM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/OpenGLES-42S7UVIA40ALW2QJMA1K5LSYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/DataDetection-VWX8PFLZEAOLLDR63CPG5AL9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/UIUtilities-6RK8H38PWJGO8JCEDNYWDI1K3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Symbols-CXZQEPTFVLEESRPCOABOEAPY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/FileProvider-F110KODZ9O9J9DE02ESRS95MG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/UserNotifications-DEUSSEUFYNQUQ8QYSJ5OWV3MO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/UniformTypeIdentifiers-EZKRRPZNO7ZXQ393XIUH7D8IH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/_LocationEssentials-B714ESSJDXO8ZC2ERAGZ7KQKP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreData-ARGZ61JI15G984PE2JCBD8PMY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreTransferable-CKAF78JRWXUXSB17GRMX0M5N4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreLocation-6R2GJKAREXTZUP676APXXNM0P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/IOSurface-3DOG220EWK29D2N7CEM8FSBLD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Metal-8GC7RIPE43ERDYC9RAFT82PHO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreMotion-8PRR6DXPRIRYL2M9QMZXQ4V63.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreVideo-4K7DXBWI6F7KYCR5XLIUZ0CNE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/QuartzCore-7O4TQNTLM4Y6CFVO2CF07DRBF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/CoreImage-6W3EEVMPAN3G52U1YFZ1LLVXB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/SwiftUICore-9DU5N0C53H6XK38YSEXVSPITQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/UIKit-SKMDKP09IVXQP63HEY74X9PX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/SwiftUI-565JHBSV0QUXPMUW1O2ROIF11.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/MetalKit-30IRBB1ND76TG0E3DEZ4PMFVN.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Opaline (in target 'Opaline' from project 'Opaline')
+
+EmitSwiftModule normal arm64 (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ Field.swift,\ Pane.swift,\ Toast.swift,\ Spectrum.swift,\ StoneBackground.swift,\ StoneRenderer.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Field.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Pane.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Toast.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/Spectrum.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneBackground.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneRenderer.swift (in target 'Opaline' from project 'Opaline')
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Field.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Pane.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Toast.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/Spectrum.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneBackground.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneRenderer.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ StoneSurface.swift,\ Tilt.swift,\ Palette.swift,\ Space.swift,\ TypeStyle.swift,\ Typeface.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneSurface.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/Tilt.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Palette.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Space.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/TypeStyle.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Typeface.swift (in target 'Opaline' from project 'Opaline')
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/StoneSurface.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Stone/Tilt.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Palette.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Space.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/TypeStyle.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Theme/Typeface.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ resource_bundle_accessor.swift,\ Lens.swift,\ LensOptics.swift,\ Badge.swift,\ CheckboxStyle.swift,\ Combobox.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/resource_bundle_accessor.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Lens/Lens.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Lens/LensOptics.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Badge.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/CheckboxStyle.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Combobox.swift (in target 'Opaline' from project 'Opaline')
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/resource_bundle_accessor.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Lens/Lens.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Lens/LensOptics.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Badge.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/CheckboxStyle.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Sources/Opaline/Parts/Combobox.swift (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Opaline (in target 'Opaline' from project 'Opaline')
+
+SwiftDriver\ Compilation\ Requirements Opaline normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Opaline -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-Swift.h -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling resource_bundle_accessor.swift, Lens.swift, LensOptics.swift, Badge.swift, CheckboxStyle.swift, Combobox.swift (in target 'Opaline' from project 'Opaline')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Opaline-Swift.h /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-Swift.h (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-Swift.h -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Opaline-Swift.h
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftdoc (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftdoc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.abi.json (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.abi.json /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftsourceinfo (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftsourceinfo /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Field.swift, Pane.swift, Toast.swift, Spectrum.swift, StoneBackground.swift, StoneRenderer.swift (in target 'Opaline' from project 'Opaline')
+
+SwiftDriver OpalineTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OpalineTests -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling StoneSurface.swift, Tilt.swift, Palette.swift, Space.swift, TypeStyle.swift, Typeface.swift (in target 'Opaline' from project 'Opaline')
+
+SwiftDriver\ Compilation Opaline normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Opaline -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-Swift.h -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.o normal (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-linker-args.resp -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.o
+
+ExtractAppIntentsMetadata (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain --module-name Opaline --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 26.0 --bundle-identifier opaline-swiftui.Opaline --output /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.appintents --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.o --dependency-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline_dependency_info.dat --stringsdata-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftFileList --metadata-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Opaline.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 04:43:24.734 appintentsmetadataprocessor[3338:15907] Starting appintentsmetadataprocessor export
+2026-12-25 04:43:24.806 appintentsmetadataprocessor[3338:15907] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.o (in target 'Opaline' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline.o
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Opaline_Opaline.bundle /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/Opaline_Opaline.bundle /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest
+
+ProcessInfoPlistFile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Info.plist /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/empty-OpalineTests.plist (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-infoPlistUtility /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/empty-OpalineTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Opaline_Opaline.bundle -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Info.plist
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/Testing-2J4INQ8611Z74.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_CoreGraphics-2ECZ4ZMPDA8H4.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_UIKit-O4N799IBZZBJ.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OpalineTests (in target 'OpalineTests' from project 'Opaline')
+
+EmitSwiftModule normal arm64 (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ StoneTests.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/StoneTests.swift (in target 'OpalineTests' from project 'Opaline')
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/StoneTests.swift (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/StoneTests.swift:49:18: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead.
+    let window = UIWindow(frame: CGRect(origin: .zero, size: Self._SIZE))
+                 ^
+
+SwiftCompile normal arm64 Compiling\ ThemeTests.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/ThemeTests.swift (in target 'OpalineTests' from project 'Opaline')
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/ThemeTests.swift (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ SpectrumTests.swift /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/SpectrumTests.swift (in target 'OpalineTests' from project 'Opaline')
+
+SwiftCompile normal arm64 /Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/SpectrumTests.swift (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OpalineTests (in target 'OpalineTests' from project 'Opaline')
+
+SwiftDriver\ Compilation\ Requirements OpalineTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OpalineTests -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ThemeTests.swift (in target 'OpalineTests' from project 'Opaline')
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftdoc (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftdoc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.abi.json (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.abi.json /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftsourceinfo (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftsourceinfo /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SpectrumTests.swift (in target 'OpalineTests' from project 'Opaline')
+
+SwiftDriverJobDiscovery normal arm64 Compiling StoneTests.swift (in target 'OpalineTests' from project 'Opaline')
+
+SwiftDriver\ Compilation OpalineTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OpalineTests -Onone @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/opaline-swiftui/opaline-swiftui/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/ModuleCache.noindex/Session.modulevalidation -package-name opaline_swiftui -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_const_extract_protocols.json -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/runner/work/opaline-swiftui/opaline-swiftui/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/OpalineTests normal (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.LinkFileList -Xlinker -rpath -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.swiftmodule @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/OpalineTests -Xlinker -add_ast_path -Xlinker /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline.swiftmodule @/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/Opaline.build/Objects-normal/arm64/Opaline-linker-args.resp
+
+CopySwiftLibs /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/OpalineTests --scan-folder /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Frameworks --scan-folder /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/PlugIns --scan-folder /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/SystemExtensions --scan-folder /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ufAYQd/Metal.xctoolchain --module-name OpalineTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 26.0 --bundle-identifier opaline-swiftui.OpalineTests --output /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/OpalineTests --dependency-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests_dependency_info.dat --stringsdata-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftFileList --metadata-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/Objects-normal/arm64/OpalineTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 04:43:27.052 appintentsmetadataprocessor[3350:16017] Starting appintentsmetadataprocessor export
+2026-12-25 04:43:27.055 appintentsmetadataprocessor[3350:16017] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Info.plist --temp-dir-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/ssu --bundle-id opaline-swiftui.OpalineTests --product-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest --extracted-metadata-path /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Intermediates.noindex/Opaline.build/Debug-iphonesimulator/OpalineTests.build/OpalineTests.DependencyMetadataFileList --source-file /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 04:43:27.097 appintentsnltrainingprocessor[3351:16018] Parsing options for appintentsnltrainingprocessor
+2026-12-25 04:43:27.097 appintentsnltrainingprocessor[3351:16018] Starting AppIntents SSU YAML Generation
+2026-12-25 04:43:27.102 appintentsnltrainingprocessor[3351:16018] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    builtin-RegisterExecutionPolicyException /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest
+
+Touch /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest (in target 'OpalineTests' from project 'Opaline')
+    cd /Users/runner/work/opaline-swiftui/opaline-swiftui
+    /usr/bin/touch -c /Users/runner/work/opaline-swiftui/opaline-swiftui/build/Build/Products/Debug-iphonesimulator/OpalineTests.xctest
+
+** TEST BUILD SUCCEEDED **
+

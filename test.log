@@ -1,0 +1,99 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -scheme Opaline -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build -parallel-testing-enabled NO
+
+Resolve Package Graph
+2026-12-25 04:45:00.105 xcodebuild[4533:19370] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+Test Suite 'All tests' started at 2026-12-25 04:45:23.053.
+Test Suite 'All tests' passed at 2026-12-25 04:45:23.054.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64-apple-ios13.0-simulator
+◇ Suite "Spectrum" started.
+◇ Test "Each wavelength has its color" started.
+◇ Test case passing 2 arguments wavelength_nm → 460.0, main_color → SIMD3<Float>(0.0, 0.0, 1.0) to "Each wavelength has its color" started.
+​◇ Test case passing 2 arguments wavelength_nm → 532.0, main_color → SIMD3<Float>(0.0, 1.0, 0.0) to "Each wavelength has its color" started.
+​◇ Test case passing 2 arguments wavelength_nm → 640.0, main_color → SIMD3<Float>(1.0, 0.0, 0.0) to "Each wavelength has its color" started.
+​✔ Test "Each wavelength has its color" with 3 test cases passed after 0.002 seconds.
+◇ Test "Light outside the visible range is black" started.
+✔ Test "Light outside the visible range is black" passed after 0.001 seconds.
+◇ Test "No channel is outside the range of a display" started.
+✔ Test "No channel is outside the range of a display" passed after 0.010 seconds.
+✔ Suite "Spectrum" passed after 0.132 seconds.
+◇ Suite "Stone" started.
+◇ Test "The light opal is bright, and the black opal is dark" started.
+2026-12-25 04:45:23.239121+0000 xctest[6272:24496] fopen failed for data file: errno = 2 (No such file or directory)
+✔ Test "The light opal is bright, and the black opal is dark" passed after 1.714 seconds.
+◇ Test "The same values give the same picture" started.
+✔ Test "The same values give the same picture" passed after 0.016 seconds.
+◇ Test "The opal goes out of focus" started.
+✔ Test "The opal goes out of focus" passed after 0.285 seconds.
+◇ Test "The angle of the light changes the fire" started.
+✔ Test "The angle of the light changes the fire" passed after 0.016 seconds.
+◇ Test "A lens changes the stone behind it, and not the stone far from it" started.
+✔ Test "A lens changes the stone behind it, and not the stone far from it" passed after 0.016 seconds.
+◇ Test "A stone at rest uses no GPU time" started.
+✔ Test "A stone at rest uses no GPU time" passed after 3.292 seconds.
+✔ Suite "Stone" passed after 5.342 seconds.
+◇ Suite "Theme" started.
+◇ Test "The font has the weight and the sharpness of its style" started.
+◇ Test case passing 1 argument style → .DISPLAY to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .DISPLAY at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 600.0) == (metrics.weight → 600.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .DISPLAY at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 100.0) == (metrics.sharpness → 100.0)
+​◇ Test case passing 1 argument style → .TITLE to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .TITLE at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 600.0) == (metrics.weight → 600.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .TITLE at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 100.0) == (metrics.sharpness → 100.0)
+​◇ Test case passing 1 argument style → .HEADING to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .HEADING at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 600.0) == (metrics.weight → 600.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .HEADING at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 100.0) == (metrics.sharpness → 100.0)
+​◇ Test case passing 1 argument style → .FIGURE to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .FIGURE at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 500.0) == (metrics.weight → 500.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .FIGURE at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 100.0) == (metrics.sharpness → 100.0)
+​◇ Test case passing 1 argument style → .BODY to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .BODY at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 400.0) == (metrics.weight → 400.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .BODY at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 0.0) == (metrics.sharpness → 0.0)
+​◇ Test case passing 1 argument style → .LABEL to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .LABEL at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 500.0) == (metrics.weight → 500.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .LABEL at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 0.0) == (metrics.sharpness → 0.0)
+​◇ Test case passing 1 argument style → .NOTE to "The font has the weight and the sharpness of its style" started.
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .NOTE at ThemeTests.swift:17:5: Expectation failed: (axes[Typeface.WEIGHT_AXIS] → 400.0) == (metrics.weight → 400.0)
+✘ Test "The font has the weight and the sharpness of its style" recorded an issue with 1 argument style → .NOTE at ThemeTests.swift:18:5: Expectation failed: (axes[Typeface.SHARPNESS_AXIS] ?? 0 → 0.0) == (metrics.sharpness → 0.0)
+​✘ Test "The font has the weight and the sharpness of its style" with 7 test cases failed after 0.236 seconds with 14 issues.
+◇ Test "White text on the accent and on the remove color is readable" started.
+◇ Test case passing 1 argument ground → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc8a0; provider = <__NSMallocBlock__: 0x105484e70>>) to "White text on the accent and on the remove color is readable" started.
+​◇ Test case passing 1 argument ground → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc8c0; provider = <__NSMallocBlock__: 0x105484cc0>>) to "White text on the accent and on the remove color is readable" started.
+​✔ Test "White text on the accent and on the remove color is readable" with 2 test cases passed after 0.112 seconds.
+◇ Test "Text on a pane is readable" started.
+◇ Test case passing 1 argument text → primary to "Text on a pane is readable" started.
+​◇ Test case passing 1 argument text → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc020; provider = <__NSMallocBlock__: 0x105484ba0>>) to "Text on a pane is readable" started.
+​◇ Test case passing 1 argument text → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc000; provider = <__NSMallocBlock__: 0x105484d20>>) to "Text on a pane is readable" started.
+​◇ Test case passing 1 argument text → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc800; provider = <__NSMallocBlock__: 0x105484d50>>) to "Text on a pane is readable" started.
+​◇ Test case passing 1 argument text → UIKitPlatformColorProvider(platformColor: <UIDynamicProviderColor: 0x1055fc820; provider = <__NSMallocBlock__: 0x105484d80>>) to "Text on a pane is readable" started.
+​✔ Test "Text on a pane is readable" with 5 test cases passed after 0.023 seconds.
+✘ Suite "Theme" failed after 0.375 seconds with 14 issues.
+✘ Test run with 12 tests in 3 suites failed after 5.851 seconds with 14 issues.
+2026-12-25 04:46:22.035 xcodebuild[4533:19370] [MT] IDETestOperationsObserverDebug: 65.324 elapsed -- Testing started completed.
+2026-12-25 04:46:22.037 xcodebuild[4533:19370] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 04:46:22.037 xcodebuild[4533:19370] [MT] IDETestOperationsObserverDebug: 65.324 sec, +65.324 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-Opaline-2026.12.25_04-45-08-+0000.xcresult
+
+Failing tests:
+	-[ThemeTests makes_font(style:)]
+	-[ThemeTests makes_font(style:)]
+	-[ThemeTests makes_font(style:)]
+	-[ThemeTests makes_font(style:)]
+	-[ThemeTests makes_font(style:)]
+
+** TEST EXECUTE FAILED **
+
+Testing started

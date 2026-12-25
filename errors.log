@@ -1,0 +1,2 @@
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Tests/OpalineTests/StoneTests.swift:49:18: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead.
+2026-12-25 04:43:27.055 appintentsmetadataprocessor[3350:16017] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
