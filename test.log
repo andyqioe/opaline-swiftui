@@ -1,0 +1,372 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OpalineDemoUITests/AccessTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2026-12-25 04:49:15.903473+0000 OpalineDemoUITests-Runner[8976:31407] [Default] Running tests...
+2026-12-25 04:49:16.039916+0000 OpalineDemoUITests-Runner[8976:31664] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 04:49:16.083232+0000 OpalineDemoUITests-Runner[8976:31662] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[8976]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1073cc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a22c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 04:49:22.250.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 04:49:22.251.
+Test Suite 'AccessTests' started at 2026-12-25 04:49:22.252.
+Test Case '-[OpalineDemoUITests.AccessTests test_black_opal]' started.
+    t =     0.00s Start Test at 2026-12-25 04:49:22.253
+    t =     0.58s Set Up
+    t =     0.58s     Open io.github.andyqioe.OpalineDemo
+    t =     0.58s         Launch io.github.andyqioe.OpalineDemo
+2026-12-25 04:49:23.871 xcodebuild[7476:27494] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 04:49:23.873 xcodebuild[7476:27494] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.44s             Setting up automation session
+    t =     8.90s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.37s Tap "Opal" Button
+    t =    12.37s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.38s     Find the "Opal" Button
+    t =    12.91s     Check for interrupting elements affecting "Opal" Button
+    t =    13.02s     Synthesize event
+    t =    13.52s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.75s Tap "Black opal" Button
+    t =    14.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.77s     Find the "Black opal" Button
+    t =    15.00s     Check for interrupting elements affecting "Black opal" Button
+    t =    15.06s     Synthesize event
+    t =    15.37s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.16s Tap "Lens" Button
+    t =    17.16s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.17s     Find the "Lens" Button
+    t =    17.34s     Check for interrupting elements affecting "camera.aperture" Button
+    t =    17.69s     Synthesize event
+    t =    18.05s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    23.93s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450613696.59)
+    t =    24.00s Find the "Hold it to the light" StaticText
+    t =    24.09s Find the "Hold it to the light" StaticText
+    t =    24.14s Find the "Hold it to the light" StaticText
+AUDIT Black opal | Lens | Text clipped | 48 | Hold it to the light | (40.0, 525.0, 314.6666666666667, 46.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    24.20s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450613696.59)
+    t =    24.27s Checking existence of `"Hold it to the light" StaticText`
+    t =    24.32s Find the "Hold it to the light" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Text clipped
+    t =    35.37s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450168640.64)
+    t =    35.46s Find the "Tune the lens" StaticText
+    t =    35.51s Find the "Tune the lens" StaticText
+    t =    35.55s Find the "Tune the lens" StaticText
+AUDIT Black opal | Lens | Text clipped | 48 | Tune the lens | (40.0, 678.0, 164.0, 50.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    35.65s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450168640.64)
+    t =    35.69s Checking existence of `"Tune the lens" StaticText`
+    t =    35.73s Find the "Tune the lens" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Text clipped
+    t =    35.86s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450598208.62)
+    t =    35.91s Find the "See the cuts" Button
+    t =    35.95s Find the "See the cuts" Button
+    t =    35.98s Find the "See the cuts" Button
+AUDIT Black opal | Lens | Text clipped | 9 | See the cuts | (216.0, 678.0, 130.0, 50.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    36.01s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450598208.62)
+    t =    36.04s Checking existence of `"See the cuts" Button`
+    t =    36.06s Find the "See the cuts" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Text clipped
+    t =    36.12s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450614144.60)
+    t =    36.15s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    36.19s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    36.23s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+AUDIT Black opal | Lens | Text clipped | 48 | Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein. | (40.0, 587.0, 322.0, 75.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    36.27s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450614144.60)
+    t =    36.31s Checking existence of `"Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText`
+    t =    36.35s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Text clipped
+    t =    36.44s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450614144.60)
+    t =    36.48s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    36.52s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    36.55s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+AUDIT Black opal | Lens | Contrast failed | 48 | Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein. | (40.0, 587.0, 322.0, 75.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    36.58s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450614144.60)
+    t =    36.62s Checking existence of `"Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText`
+    t =    36.65s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Contrast failed
+    t =    36.71s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450598208.62)
+    t =    36.76s Find the "See the cuts" Button
+    t =    36.80s Find the "See the cuts" Button
+    t =    36.85s Find the "See the cuts" Button
+AUDIT Black opal | Lens | Contrast failed | 9 | See the cuts | (216.0, 678.0, 130.0, 50.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    36.91s Find the Any (Descendant with identity binding to AX element pid: 9293, elementOrHash.elementID: 4450598208.62)
+    t =    36.96s Checking existence of `"See the cuts" Button`
+    t =    37.00s Find the "See the cuts" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : Contrast failed
+    t =    38.16s Tap "Cuts" Button
+    t =    38.16s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    38.17s     Find the "Cuts" Button
+    t =    39.93s     Check for interrupting elements affecting "diamond" Button
+    t =    39.98s     Synthesize event
+    t =    40.31s     Wait for io.github.andyqioe.OpalineDemo to idle
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_black_opal] : failed: caught error: "Error Domain=com.apple.xcode.xctest.accessibilityAudit Code=-56 "Audit failed to complete in time" UserInfo={NSLocalizedDescription=Audit failed to complete in time}"
+    t =    73.01s Tear Down
+Test Case '-[OpalineDemoUITests.AccessTests test_black_opal]' failed (73.645 seconds).
+Test Case '-[OpalineDemoUITests.AccessTests test_light_opal]' started.
+    t =     0.00s Start Test at 2026-12-25 04:50:35.899
+    t =     0.06s Set Up
+    t =     0.06s     Open io.github.andyqioe.OpalineDemo
+    t =     0.06s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.06s             Terminate io.github.andyqioe.OpalineDemo:9293
+2026-12-25 04:50:40.989 xcodebuild[7476:27494] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 04:50:40.989 xcodebuild[7476:27494] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.36s             Setting up automation session
+    t =    21.42s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    23.92s Tap "Opal" Button
+    t =    23.92s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    23.94s     Find the "Opal" Button
+    t =    25.04s     Check for interrupting elements affecting "Opal" Button
+    t =    25.14s     Synthesize event
+    t =    25.49s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    26.75s Tap "Light opal" Button
+    t =    26.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    26.77s     Find the "Light opal" Button
+    t =    27.22s     Check for interrupting elements affecting "Light opal" Button
+    t =    27.73s     Synthesize event
+    t =    28.29s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.22s Tap "Lens" Button
+    t =    29.22s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    29.22s     Find the "Lens" Button
+    t =    29.77s     Check for interrupting elements affecting "camera.aperture" Button
+    t =    30.01s     Synthesize event
+    t =    30.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    34.79s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383426752.59)
+    t =    34.85s Find the "Hold it to the light" StaticText
+    t =    34.91s Find the "Hold it to the light" StaticText
+    t =    34.96s Find the "Hold it to the light" StaticText
+AUDIT Light opal | Lens | Text clipped | 48 | Hold it to the light | (40.0, 525.0, 314.6666666666667, 46.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    35.02s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383426752.59)
+    t =    35.13s Checking existence of `"Hold it to the light" StaticText`
+    t =    35.18s Find the "Hold it to the light" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    35.28s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428096.64)
+    t =    35.57s Find the "Tune the lens" StaticText
+    t =    35.87s Find the "Tune the lens" StaticText
+    t =    35.98s Find the "Tune the lens" StaticText
+AUDIT Light opal | Lens | Text clipped | 48 | Tune the lens | (40.0, 678.0, 164.0, 50.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    36.09s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428096.64)
+    t =    36.24s Checking existence of `"Tune the lens" StaticText`
+    t =    36.29s Find the "Tune the lens" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    36.48s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383427200.60)
+    t =    36.73s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    36.85s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    37.00s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+AUDIT Light opal | Lens | Text clipped | 48 | Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein. | (40.0, 587.0, 322.0, 75.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    37.11s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383427200.60)
+    t =    37.26s Checking existence of `"Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText`
+    t =    37.33s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    37.54s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428992.62)
+    t =    37.68s Find the "See the cuts" Button
+    t =    37.79s Find the "See the cuts" Button
+    t =    37.85s Find the "See the cuts" Button
+AUDIT Light opal | Lens | Text clipped | 9 | See the cuts | (216.0, 678.0, 130.0, 50.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    37.95s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428992.62)
+    t =    38.03s Checking existence of `"See the cuts" Button`
+    t =    38.07s Find the "See the cuts" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    38.16s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383427200.60)
+    t =    38.23s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    38.28s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+    t =    38.32s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+AUDIT Light opal | Lens | Contrast failed | 48 | Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein. | (40.0, 587.0, 322.0, 75.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    38.37s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383427200.60)
+    t =    38.42s Checking existence of `"Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText`
+    t =    38.45s Find the "Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    38.52s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428992.62)
+    t =    38.55s Find the "See the cuts" Button
+    t =    38.60s Find the "See the cuts" Button
+    t =    38.65s Find the "See the cuts" Button
+AUDIT Light opal | Lens | Contrast failed | 9 | See the cuts | (216.0, 678.0, 130.0, 50.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    38.69s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383428992.62)
+    t =    38.74s Checking existence of `"See the cuts" Button`
+    t =    38.76s Find the "See the cuts" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    38.81s Tap "Cuts" Button
+    t =    38.81s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    38.82s     Find the "Cuts" Button
+    t =    38.86s     Check for interrupting elements affecting "diamond" Button
+    t =    38.90s     Synthesize event
+    t =    39.20s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    47.27s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383484864.109)
+    t =    47.34s Find the "Coral line 11 is set" StaticText
+    t =    47.39s Find the "Coral line 11 is set" StaticText
+    t =    47.43s Find the "Coral line 11 is set" StaticText
+AUDIT Light opal | Cuts | Text clipped | 48 | Coral line 11 is set | (40.0, 378.1666666666667, 9.666666666666664, 25.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    47.48s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383484864.109)
+    t =    47.54s Checking existence of `"Coral line 11 is set" StaticText`
+    t =    47.58s Find the "Coral line 11 is set" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    47.65s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383437952.110)
+    t =    47.73s Find the "Blue ridge 7 is set" StaticText
+    t =    47.77s Find the "Blue ridge 7 is set" StaticText
+    t =    47.83s Find the "Blue ridge 7 is set" StaticText
+AUDIT Light opal | Cuts | Text clipped | 48 | Blue ridge 7 is set | (40.0, 245.5, 9.666666666666664, 25.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    47.88s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383437952.110)
+    t =    47.93s Checking existence of `"Blue ridge 7 is set" StaticText`
+    t =    47.97s Find the "Blue ridge 7 is set" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    48.04s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383429440.95)
+    t =    48.10s Find the "Cutting list" StaticText
+    t =    48.16s Find the "Cutting list" StaticText
+    t =    48.21s Find the "Cutting list" StaticText
+AUDIT Light opal | Cuts | Text clipped | 48 | Cutting list | (40.0, 156.0, 229.0, 46.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    48.26s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383429440.95)
+    t =    48.30s Checking existence of `"Cutting list" StaticText`
+    t =    48.35s Find the "Cutting list" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    48.44s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383481728.111)
+    t =    48.54s Find the "Night vein 2 is set" StaticText
+    t =    48.61s Find the "Night vein 2 is set" StaticText
+    t =    48.68s Find the "Night vein 2 is set" StaticText
+AUDIT Light opal | Cuts | Text clipped | 48 | Night vein 2 is set | (40.0, 310.33333333333337, 9.666666666666664, 49.99999999999994) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    48.74s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383481728.111)
+    t =    48.79s Checking existence of `"Night vein 2 is set" StaticText`
+    t =    48.84s Find the "Night vein 2 is set" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    48.91s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383481728.111)
+    t =    48.98s Find the "Night vein 2 is set" StaticText
+    t =    49.03s Find the "Night vein 2 is set" StaticText
+    t =    49.08s Find the "Night vein 2 is set" StaticText
+AUDIT Light opal | Cuts | Contrast failed | 48 | Night vein 2 is set | (40.0, 310.33333333333337, 9.666666666666664, 49.99999999999994) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    49.13s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383481728.111)
+    t =    49.19s Checking existence of `"Night vein 2 is set" StaticText`
+    t =    49.24s Find the "Night vein 2 is set" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    49.31s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383489344.115)
+    t =    49.42s Find the "2.85 ct, New South Wales" StaticText
+    t =    49.49s Find the "2.85 ct, New South Wales" StaticText
+    t =    49.56s Find the "2.85 ct, New South Wales" StaticText
+AUDIT Light opal | Cuts | Contrast failed | 48 | 2.85 ct, New South Wales | (84.0, 324.33333333333337, 79.66666666666666, 35.99999999999994) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    49.60s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383489344.115)
+    t =    49.65s Checking existence of `"2.85 ct, New South Wales" StaticText`
+    t =    49.69s Find the "2.85 ct, New South Wales" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    49.75s Tap "Light" Button
+    t =    49.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    49.76s     Find the "Light" Button
+    t =    49.83s     Check for interrupting elements affecting "sun.max" Button
+    t =    49.89s     Synthesize event
+    t =    50.20s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    56.81s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383670272.164)
+    t =    56.91s Find the "How the light goes through" StaticText
+    t =    56.96s Find the "How the light goes through" StaticText
+    t =    57.02s Find the "How the light goes through" StaticText
+AUDIT Light opal | Light | Text clipped | 48 | How the light goes through | (40.0, 156.0, 286.3333333333333, 92.0) | Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+    t =    57.07s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383670272.164)
+    t =    57.12s Checking existence of `"How the light goes through" StaticText`
+    t =    57.16s Find the "How the light goes through" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    57.25s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383493184.170)
+    t =    57.32s Find the "A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft." StaticText
+    t =    57.41s Find the "A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft." StaticText
+    t =    57.50s Find the "A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft." StaticText
+AUDIT Light opal | Light | Contrast failed | 48 | A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft. | (40.0, 574.5333333333333, 301.0, 75.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    57.55s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383493184.170)
+    t =    57.65s Checking existence of `"A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft." StaticText`
+    t =    57.72s Find the "A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    57.90s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4336873280.172)
+    t =    57.98s Find the "Glass bends blue light more than red light, so the rim of a lens shows a spectrum." StaticText
+    t =    58.03s Find the "Glass bends blue light more than red light, so the rim of a lens shows a spectrum." StaticText
+    t =    58.11s Find the "Glass bends blue light more than red light, so the rim of a lens shows a spectrum." StaticText
+AUDIT Light opal | Light | Contrast failed | 48 | Glass bends blue light more than red light, so the rim of a lens shows a spectrum. | (40.0, 707.5333333333333, 285.66666666666663, 75.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    58.15s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4336873280.172)
+    t =    58.22s Checking existence of `"Glass bends blue light more than red light, so the rim of a lens shows a spectrum." StaticText`
+    t =    58.27s Find the "Glass bends blue light more than red light, so the rim of a lens shows a spectrum." StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    58.35s Tap "Parts" Button
+    t =    58.35s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    58.35s     Find the "Parts" Button
+    t =    58.42s     Check for interrupting elements affecting "magnifyingglass" Button
+    t =    58.48s     Synthesize event
+    t =    58.79s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    64.84s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4674268416.224)
+    t =    64.91s Find the "Search the parts" SearchField
+    t =    64.96s Find the "Search the parts" SearchField
+    t =    65.04s Find the "Search the parts" SearchField
+AUDIT Light opal | Parts | Dynamic Type font sizes are partially unsupported | 45 | Search the parts | (88.0, 798.0, 286.0, 48.0) | User will not be able to change the font size of this UISearchBarTextField
+    t =    65.09s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4674268416.224)
+    t =    65.14s Checking existence of `"Search the parts" SearchField`
+    t =    65.20s Find the "Search the parts" SearchField
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Dynamic Type font sizes are partially unsupported
+    t =    65.32s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4674268416.224)
+    t =    65.39s Find the "Search the parts" SearchField
+    t =    65.45s Find the "Search the parts" SearchField
+    t =    65.51s Find the "Search the parts" SearchField
+AUDIT Light opal | Parts | Text clipped | 45 | Search the parts | (88.0, 798.0, 286.0, 48.0) | Text of this UISearchBarTextField may be clipped at larger Dynamic Type sizes.
+    t =    65.56s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4674268416.224)
+    t =    65.62s Checking existence of `"Search the parts" SearchField`
+    t =    65.67s Find the "Search the parts" SearchField
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Text clipped
+    t =    65.81s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383490048.213)
+    t =    65.88s Find the "Button" Button
+    t =    65.93s Find the "Button" Button
+    t =    65.99s Find the "Button" Button
+AUDIT Light opal | Parts | Label duplicates traits | 9 | Button | (40.0, 194.33333333333334, 322.0, 44.0) | The accessibilityLabel of this SwiftUI.AccessibilityNode duplicates information that is available in the traits.
+    t =    66.05s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383490048.213)
+    t =    66.10s Checking existence of `"Button" Button`
+    t =    66.15s Find the "Button" Button
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Label duplicates traits
+    t =    66.26s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383073024.226)
+    t =    66.33s Find the "Menu" StaticText
+    t =    66.39s Find the "Menu" StaticText
+    t =    66.46s Find the "Menu" StaticText
+AUDIT Light opal | Parts | Contrast failed | 48 | Menu | (46.66666793823242, 258.6666564941406, 70.66665649414062, 20.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    66.51s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383073024.226)
+    t =    66.57s Checking existence of `"Menu" StaticText`
+    t =    66.62s Find the "Menu" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    66.73s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4336164736.227)
+    t =    66.83s Find the "Alert" StaticText
+    t =    66.92s Find the "Alert" StaticText
+    t =    67.02s Find the "Alert" StaticText
+AUDIT Light opal | Parts | Contrast failed | 48 | Alert | (46.0, 311.0, 66.33332824707031, 20.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    67.09s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4336164736.227)
+    t =    67.15s Checking existence of `"Alert" StaticText`
+    t =    67.23s Find the "Alert" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    67.35s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383927232.233)
+    t =    67.44s Find the "Stepper" StaticText
+    t =    67.52s Find the "Stepper" StaticText
+    t =    67.59s Find the "Stepper" StaticText
+AUDIT Light opal | Parts | Contrast failed | 48 | Stepper | (47.0, 829.0, 88.66667175292969, 20.0) | Contrast failed for SwiftUI.AccessibilityNode
+    t =    67.64s Find the Any (Descendant with identity binding to AX element pid: 12257, elementOrHash.elementID: 4383927232.233)
+    t =    67.73s Checking existence of `"Stepper" StaticText`
+    t =    67.81s Find the "Stepper" StaticText
+/Users/runner/work/opaline-swiftui/opaline-swiftui/Demo/OpalineDemoUITests/AccessTests.swift:27: error: -[OpalineDemoUITests.AccessTests test_light_opal] : Contrast failed
+    t =    68.08s Tear Down
+Test Case '-[OpalineDemoUITests.AccessTests test_light_opal]' failed (68.517 seconds).
+Test Suite 'AccessTests' failed at 2026-12-25 04:51:44.419.
+	 Executed 2 tests, with 28 failures (1 unexpected) in 142.162 (142.168) seconds
+Test Suite 'OpalineDemoUITests.xctest' failed at 2026-12-25 04:51:44.420.
+	 Executed 2 tests, with 28 failures (1 unexpected) in 142.162 (142.169) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 04:51:44.421.
+	 Executed 2 tests, with 28 failures (1 unexpected) in 142.162 (142.171) seconds
+2026-12-25 04:52:25.482 xcodebuild[7476:27494] [MT] IDETestOperationsObserverDebug: 213.889 elapsed -- Testing started completed.
+2026-12-25 04:52:25.483 xcodebuild[7476:27494] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 04:52:25.483 xcodebuild[7476:27494] [MT] IDETestOperationsObserverDebug: 213.889 sec, +213.889 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-OpalineDemo-2026.12.25_04-48-44-+0000.xcresult
+
+Failing tests:
+	AccessTests.test_black_opal()
+	AccessTests.test_black_opal()
+	AccessTests.test_black_opal()
+	AccessTests.test_light_opal()
+	AccessTests.test_light_opal()
+	AccessTests.test_light_opal()
+	AccessTests.test_light_opal()
+
+** TEST EXECUTE FAILED **
+
+Testing started
