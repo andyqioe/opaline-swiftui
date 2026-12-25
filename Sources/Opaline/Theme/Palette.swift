@@ -2,15 +2,13 @@ import SwiftUI
 
 /// The colors of Opaline. Each color has a value for the light opal and a value for the black opal.
 public enum Palette {
-  // MARK: Ground and text
+  // MARK: Ground and text. Titles, body text and labels use the primary color of SwiftUI.
 
   /// The color below the opal. It shows before the GPU draws the first image. Do not put text on it.
   public static let STONE = _make_color(light: 0x5B86_E8FF, dark: 0x0D12_45FF)
-  /// Titles, body text, labels and icons on glass.
-  public static let INK = _make_color(light: 0x1710_3AFF, dark: 0xF4F2_FFFF)
-  /// Help text, captions and placeholders on glass.
+  /// Help text and captions on glass.
   public static let INK_SOFT = _make_color(light: 0x352B_60FF, dark: 0xD9D4_F7FF)
-  /// The line between two rows on a pane. It is decoration and carries no meaning.
+  /// The border of a field.
   public static let LINE = _make_color(light: 0x1710_3A29, dark: 0xF4F2_FF2E)
 
   // MARK: Controls

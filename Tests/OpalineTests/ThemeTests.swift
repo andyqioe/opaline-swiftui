@@ -27,7 +27,7 @@ struct ThemeTests {
 
   @Test(
     "Text on a pane is readable",
-    arguments: [Palette.INK, Palette.INK_SOFT, Palette.GOOD, Palette.WARN, Palette.BAD])
+    arguments: [Color.primary, Palette.INK_SOFT, Palette.GOOD, Palette.WARN, Palette.BAD])
   func shows_text(text: Color) {
     for theme in [ColorScheme.light, .dark] {
       #expect(_find_contrast(text, _find_pane_color(theme), theme) >= 4.5)

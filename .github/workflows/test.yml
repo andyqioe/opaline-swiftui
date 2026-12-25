@@ -13,30 +13,31 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: bench, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineTests -only-testing:OpalineDemoUITests/BenchTests" }
-          - { name: access, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineDemoUITests/AccessTests" }
-          - { name: shots, runner: macos-26, device: iPhone 17 Pro, tests: "-only-testing:OpalineDemoUITests/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
-          - { name: tablet, runner: macos-26, device: iPad Air 11-inch (M3), tests: "-only-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
-    runs-on: ${{ matrix.runner }}
+          - { name: lib, device: iPhone 17 Pro, args: -scheme Opaline }
+          - { name: bench, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/BenchTests" }
+          - { name: access, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/AccessTests" }
+          - { name: shots, device: iPhone 17 Pro, args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/ScreenshotTests -skip-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
+          - { name: tablet, device: iPad Air 11-inch (M3), args: "-project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo", tests: "-only-testing:OpalineDemoUITests/ScreenshotTests/test_wide" }
+    name: ${{ matrix.name }}
+    runs-on: macos-26
     timeout-minutes: 40
     env:
       DEVICE: ${{ matrix.device }}
-      DESTINATION: platform=iOS Simulator,name=${{ matrix.device }}
+      ARGS: ${{ matrix.args }}
     steps:
       - uses: actions/checkout@v5
       - name: Build
         run: |
           mkdir -p out/shots
-          { xcodebuild -version; xcrun simctl list devices available; } > out/tools.log 2>&1 || true
           xcrun simctl boot "$DEVICE" || true
-          xcodebuild build-for-testing -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DESTINATION" \
+          xcodebuild build-for-testing $ARGS -destination "platform=iOS Simulator,name=$DEVICE" \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
       - name: Test
         run: |
           xcrun simctl bootstatus "$DEVICE" -b
           xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
-            -destination "$DESTINATION" -derivedDataPath build -parallel-testing-enabled NO ${{ matrix.tests }} > out/test.log 2>&1
+          TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building $ARGS -destination "platform=iOS Simulator,name=$DEVICE" \
+            -derivedDataPath build -parallel-testing-enabled NO ${{ matrix.tests }} > out/test.log 2>&1
       - name: Save the output on a branch
         if: always()
         run: |

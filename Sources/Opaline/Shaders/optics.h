@@ -10,12 +10,12 @@ constant float2 VISIBLE_NM = float2(380.0, 720.0);
 
 constexpr sampler LINEAR(coord::normalized, address::clamp_to_edge, filter::linear, mip_filter::nearest);
 
-static float3 decode_srgb(float3 color) {
+inline float3 decode_srgb(float3 color) {
   return mix(color / 12.92, pow((color + 0.055) / 1.055, float3(2.4)), step(0.04045, color));
 }
 
 // Encodes a color for the display. A small noise hides the steps between the 8-bit levels.
-static float3 encode_display(float3 color, float2 texel) {
+inline float3 encode_display(float3 color, float2 texel) {
   color = max(color, 0.0);
   float3 luck = random_cell(floor(texel), 90.0);
   float3 encoded = mix(color * 12.92, 1.055 * pow(color, float3(1.0 / 2.4)) - 0.055, step(0.0031308, color));
@@ -23,7 +23,7 @@ static float3 encode_display(float3 color, float2 texel) {
 }
 
 // One mip level through a cubic B-spline filter. Four linear reads do the work of 16.
-static float4 _read_level(texture2d<float> map, float2 uv, float mip) {
+inline float4 _read_level(texture2d<float> map, float2 uv, float mip) {
   float2 size = float2(map.get_width(uint(mip)), map.get_height(uint(mip)));
   float2 texel = uv * size - 0.5;
   float2 blend = fract(texel);
@@ -44,14 +44,14 @@ static float4 _read_level(texture2d<float> map, float2 uv, float mip) {
 }
 
 // A soft read between two mip levels. The result shows no texel grid.
-static float4 read_soft(texture2d<float> map, float2 uv, float lod) {
+inline float4 read_soft(texture2d<float> map, float2 uv, float lod) {
   float mip = floor(lod);
   return mix(_read_level(map, uv, mip), _read_level(map, uv, mip + 1.0), lod - mip);
 }
 
 // Bragg's law for opal: wavelength = 2 d sqrt(n^2 - sin^2(angle)).
 // "tilt" is the angle of the lattice to the viewer. "light" moves the angle that shines.
-static float3 find_fire(texture2d<float> spectrum, float3 lattice, float2 light) {
+inline float3 find_fire(texture2d<float> spectrum, float3 lattice, float2 light) {
   float2 tilt = lattice.xy + light;
   float slope = min(dot(tilt, tilt), 0.96);
   float wavelength = 2000.0 * PLANE_SPACING * lattice.z * sqrt(OPAL_INDEX * OPAL_INDEX - slope);

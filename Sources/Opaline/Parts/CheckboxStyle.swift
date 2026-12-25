@@ -16,6 +16,8 @@ public struct CheckboxStyle: ToggleStyle {
           .foregroundStyle(configuration.isOn ? Palette.ACCENT : Palette.INK_SOFT)
           .contentTransition(.symbolEffect(.replace))
       }
+      .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+      .contentShape(.rect)
     }
     .buttonStyle(.plain)
     .accessibilityRepresentation {

@@ -14,7 +14,7 @@ public struct Combobox: View {
 
   public var body: some View {
     HStack(spacing: Space.LABEL) {
-      TextField(_title, text: $_text)
+      TextField(_title, text: $_text).accessibilityLabel(_title)
       Menu {
         ForEach(_values, id: \.self) { value in
           Button(value) { _text = value }
@@ -22,7 +22,7 @@ public struct Combobox: View {
       } label: {
         Image(systemName: "chevron.up.chevron.down").frame(width: 44, height: 44)
       }
-      .accessibilityLabel("Values")
+      .accessibilityLabel(_title)
     }
   }
 }

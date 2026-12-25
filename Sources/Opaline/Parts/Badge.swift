@@ -35,7 +35,6 @@ public struct Badge: View {
     Label(_text, systemImage: _mood.icon)
       .labelIconToTitleSpacing(Space.ICON)
       .type_style(.NOTE)
-      .fontWeight(.medium)
       .foregroundStyle(_mood.color)
       .padding(.horizontal, Space.CONTROL)
       .padding(.vertical, Space.ICON)

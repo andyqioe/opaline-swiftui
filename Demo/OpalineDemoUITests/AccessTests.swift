@@ -9,22 +9,27 @@ final class AccessTests: XCTestCase {
 
   override func setUp() async throws {
     continueAfterFailure = true
+    _app.launch()
   }
 
   func test_light_opal() throws {
-    try _audit_pages(.light)
+    try _audit_pages("Light opal")
   }
 
   func test_black_opal() throws {
-    try _audit_pages(.dark)
+    try _audit_pages("Black opal")
   }
 
-  private func _audit_pages(_ appearance: XCUIDevice.Appearance) throws {
-    XCUIDevice.shared.appearance = appearance
-    _app.launch()
+  private func _audit_pages(_ opal: String) throws {
+    _app.select_opal(opal)
     for page in Self._PAGES {
-      _app.tabBars.buttons[page].tap()
-      try XCTContext.runActivity(named: page) { _ in try _app.performAccessibilityAudit() }
+      _app.open_page(page)
+      try _app.performAccessibilityAudit { issue in
+        let element = issue.element
+        print("AUDIT \(opal) | \(page) | \(issue.compactDescription) | \(element?.elementType.rawValue ?? 0)",
+          "| \(element?.label ?? "no element") | \(element?.frame ?? .zero) | \(issue.detailedDescription)")
+        return false
+      }
     }
   }
 }

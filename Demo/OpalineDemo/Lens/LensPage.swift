@@ -11,15 +11,24 @@ struct LensPage: View {
 
   var body: some View {
     NavigationStack {
-      VStack(spacing: Space.PANE) {
-        RoundLens(setup: _bench.lens, place: $_place)
-        _intro
+      // With a large text size, the page is higher than the screen. Then it scrolls.
+      ViewThatFits(in: .vertical) {
+        _page
+        ScrollView { _page }
       }
-      .padding([.horizontal, .bottom], Space.FIELD)
       .stone_background()
       .toolbar { ThemeMenu() }
     }
     .sheet(isPresented: $_is_tuning) { TuneSheet() }
+  }
+
+  private var _page: some View {
+    VStack(spacing: Space.PANE) {
+      RoundLens(setup: _bench.lens, place: $_place)
+        .frame(minHeight: _bench.lens.size, idealHeight: _bench.lens.size)
+      _intro.layoutPriority(1)
+    }
+    .padding([.horizontal, .bottom], Space.FIELD)
   }
 
   private var _intro: some View {

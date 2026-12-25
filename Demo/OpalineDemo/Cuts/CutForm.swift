@@ -30,7 +30,7 @@ struct CutForm: View {
               TextField("Weight", value: $_weight_ct, format: .number, prompt: Text("4.20"))
                 .keyboardType(.decimalPad)
                 .focused($_entry, equals: .WEIGHT)
-              Text("ct").foregroundStyle(Palette.INK_SOFT)
+              Text("ct").foregroundStyle(Palette.INK_SOFT).accessibilityHidden(true)
             }
           }
           Field("Origin") { Combobox("Origin", text: $_origin, values: Cut.ORIGINS) }
@@ -39,11 +39,12 @@ struct CutForm: View {
         .padding(.horizontal, Space.PANE)
       }
       .scrollBounceBehavior(.basedOnSize)
-      .navigationTitle("New cut")
-      .navigationBarTitleDisplayMode(.inline)
+      .sheet_title("New cut")
       .toolbar {
         ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .close) { _dismiss() } }
-        ToolbarItem(placement: .confirmationAction) { Button("Add the cut", role: .confirm, action: _send_cut) }
+        ToolbarItem(placement: .confirmationAction) {
+          Button("Add the cut", role: .confirm, action: _send_cut).tint(Palette.ACCENT)
+        }
       }
     }
     .presentationDetents([.medium, .large])

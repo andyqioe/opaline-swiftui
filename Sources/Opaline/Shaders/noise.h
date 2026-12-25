@@ -6,7 +6,7 @@
 using namespace metal;
 
 // PCG3D hash. Source: Jarzynski and Olano, JCGT 9(3), 2020.
-static uint3 _scramble(uint3 seed) {
+inline uint3 _scramble(uint3 seed) {
   seed = seed * 1664525u + 1013904223u;
   seed.x += seed.y * seed.z;
   seed.y += seed.z * seed.x;
@@ -19,13 +19,13 @@ static uint3 _scramble(uint3 seed) {
 }
 
 // Three random numbers from 0 to 1 for one cell of one layer.
-static float3 random_cell(float2 cell, float layer) {
+inline float3 random_cell(float2 cell, float layer) {
   uint3 seed = uint3(int3(float3(cell, layer)) + 32768);
   return float3(_scramble(seed)) / 4294967295.0;
 }
 
 // Gradient noise from -1 to 1.
-static float smooth_noise(float2 point, float layer) {
+inline float smooth_noise(float2 point, float layer) {
   float2 cell = floor(point);
   float2 local = point - cell;
   float2 blend = local * local * local * (local * (local * 6.0 - 15.0) + 10.0);
@@ -40,7 +40,7 @@ static float smooth_noise(float2 point, float layer) {
 }
 
 // A sum of noise octaves from -1 to 1.
-static float layered_noise(float2 point, float layer, int octaves) {
+inline float layered_noise(float2 point, float layer, int octaves) {
   const float2x2 turn = float2x2(float2(0.8, 0.6), float2(-0.6, 0.8));
   float total = 0.0;
   float weight = 0.5;

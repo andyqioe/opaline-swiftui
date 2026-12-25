@@ -20,15 +20,14 @@ struct TuneSheet: View {
         .padding(.horizontal, Space.PANE)
       }
       .scrollBounceBehavior(.basedOnSize)
-      .navigationTitle("Tune the lens")
-      .navigationBarTitleDisplayMode(.inline)
+      .sheet_title("Tune the lens")
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
           Button("Reset") { withAnimation { bench.lens = LensSetup() } }
             .disabled(bench.lens == LensSetup())
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("Done", role: .confirm) { _dismiss() }
+          Button("Done", role: .confirm) { _dismiss() }.tint(Palette.ACCENT)
         }
       }
     }

@@ -6,7 +6,7 @@ struct CutRow: View {
   let ask_remove: @MainActor () -> Void
 
   var body: some View {
-    HStack(spacing: Space.CONTROL) {
+    HStack(spacing: 0) {
       Toggle("\(cut.name) is set", isOn: $cut.is_set)
         .toggleStyle(CheckboxStyle())
         .labelStyle(.iconOnly)
@@ -15,25 +15,21 @@ struct CutRow: View {
         Text(cut.note).type_style(.NOTE).foregroundStyle(Palette.INK_SOFT)
       }
       .accessibilityElement(children: .combine)
-      Spacer(minLength: 0)
+      Spacer(minLength: Space.LABEL)
       Badge(cut.is_set ? "Set" : "In work", mood: cut.is_set ? .GOOD : .WARN)
-      Menu("Actions for \(cut.name)", systemImage: "ellipsis") { _actions }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.circle)
+      Menu {
+        _actions
+      } label: {
+        Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(.rect)
+      }
+      .accessibilityLabel("Actions for \(cut.name)")
     }
-    .padding(.vertical, Space.ICON)
-    .swipeActions { _remove_button }
     .contextMenu { _actions }
   }
 
   @ViewBuilder private var _actions: some View {
     Toggle("The cut is set", systemImage: "checkmark", isOn: $cut.is_set)
     Divider()
-    _remove_button
-  }
-
-  private var _remove_button: some View {
     Button("Remove the cut", systemImage: "trash", role: .destructive, action: ask_remove)
   }
 }

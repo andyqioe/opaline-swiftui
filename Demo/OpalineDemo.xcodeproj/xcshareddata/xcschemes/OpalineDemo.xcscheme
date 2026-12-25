@@ -32,16 +32,6 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "OpalineTests"
-               BuildableName = "OpalineTests"
-               BlueprintName = "OpalineTests"
-               ReferencedContainer = "container:..">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "0A2512250000000000000003"
                BuildableName = "OpalineDemoUITests.xctest"
                BlueprintName = "OpalineDemoUITests"

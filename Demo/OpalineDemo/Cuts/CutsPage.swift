@@ -10,37 +10,17 @@ struct CutsPage: View {
   @State private var _message: ToastMessage?
 
   var body: some View {
-    @Bindable var bench = _bench
     NavigationStack {
-      List {
-        Section {
-          ForEach($bench.cuts) { $cut in
-            CutRow(cut: $cut) {
-              _old_cut = cut
-              _is_asking = true
-            }
+      ScrollView { _list }
+        .toast($_message)
+        .stone_background(is_focused: !_is_asking)
+        .toolbar {
+          ToolbarItem(placement: .topBarTrailing) { ThemeMenu() }
+          ToolbarSpacer(.fixed, placement: .topBarTrailing)
+          ToolbarItem(placement: .topBarTrailing) {
+            Button("Add a cut", systemImage: "plus") { _is_adding = true }
           }
-        } header: {
-          ProgressView(value: Double(_set_count), total: Double(max(1, bench.cuts.count)))
-            .accessibilityLabel("Cuts that are set")
-            .padding(.bottom, Space.LABEL)
         }
-        .listRowBackground(Rectangle().fill(.ultraThinMaterial))
-        .listRowSeparatorTint(Palette.LINE)
-      }
-      .scrollContentBackground(.hidden)
-      .overlay { if bench.cuts.isEmpty { _empty_note } }
-      .toast($_message)
-      .stone_background(is_focused: !_is_asking)
-      .navigationTitle("Cutting list")
-      .navigationSubtitle("\(_set_count) of \(bench.cuts.count) set")
-      .toolbar {
-        ToolbarItem(placement: .topBarTrailing) { ThemeMenu() }
-        ToolbarSpacer(.fixed, placement: .topBarTrailing)
-        ToolbarItem(placement: .topBarTrailing) {
-          Button("Add a cut", systemImage: "plus") { _is_adding = true }
-        }
-      }
     }
     .sheet(isPresented: $_is_adding) { CutForm(add_cut: _add_cut) }
     .alert("Remove this cut?", isPresented: $_is_asking, presenting: _old_cut) { cut in
@@ -51,10 +31,26 @@ struct CutsPage: View {
     }
   }
 
-  private var _set_count: Int { _bench.cuts.count(where: \.is_set) }
-
-  private var _empty_note: some View {
-    Text("The list is empty. Add a cut.").pane()
+  private var _list: some View {
+    @Bindable var bench = _bench
+    let set_count = bench.cuts.count(where: \.is_set)
+    return VStack(alignment: .leading, spacing: Space.LABEL) {
+      Text("Cutting list").type_style(.TITLE).accessibilityAddTraits(.isHeader)
+      ProgressView(
+        "\(set_count) of \(bench.cuts.count) set", value: Double(set_count), total: Double(max(1, bench.cuts.count)))
+        .type_style(.NOTE)
+      ForEach($bench.cuts) { $cut in
+        if cut.id != bench.cuts.first?.id { Divider() }
+        CutRow(cut: $cut) {
+          _old_cut = cut
+          _is_asking = true
+        }
+      }
+      if bench.cuts.isEmpty { Text("The list is empty. Add a cut.") }
+    }
+    .frame(maxWidth: 560)
+    .pane()
+    .padding(Space.FIELD)
   }
 
   private func _add_cut(_ cut: Cut) {
