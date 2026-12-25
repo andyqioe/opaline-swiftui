@@ -41,18 +41,18 @@ struct PartsPage: View {
 /// One part on the opal, and one line that tells when to use it.
 private struct PartPage: View {
   let part: Part
-  @State private var _is_focused = true
+  @State private var _is_asking = false
 
   var body: some View {
     VStack(spacing: Space.PANE) {
-      PartSample(part: part, is_focused: $_is_focused)
+      PartSample(part: part, is_asking: $_is_asking)
         .frame(maxWidth: 420, maxHeight: .infinity)
       Text(part.facts.note)
         .frame(maxWidth: 420, alignment: .leading)
         .pane()
     }
     .padding([.horizontal, .bottom], Space.FIELD)
-    .stone_background(is_focused: _is_focused)
+    .stone_background(is_focused: !_is_asking)
     .navigationTitle(part.facts.title)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar { ThemeMenu() }

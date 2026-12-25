@@ -3,7 +3,7 @@ import SwiftUI
 
 struct CutRow: View {
   @Binding var cut: Cut
-  let ask_remove: () -> Void
+  let ask_remove: @MainActor () -> Void
 
   var body: some View {
     HStack(spacing: Space.CONTROL) {

@@ -4,13 +4,13 @@ import SwiftUI
 /// Shows one part with values that a person can change.
 struct PartSample: View {
   let part: Part
-  @Binding var is_focused: Bool
+  @Binding var is_asking: Bool  // True while an alert is open.
 
   var body: some View {
     switch part {
     case .BUTTON: ButtonSample()
     case .MENU: MenuSample()
-    case .ALERT: AlertSample(is_focused: $is_focused)
+    case .ALERT: AlertSample(is_asking: $is_asking)
     case .SWITCH: SwitchSample()
     case .CHECKBOX: CheckboxSample()
     case .SEGMENTS: SegmentsSample()
@@ -60,13 +60,13 @@ private struct MenuSample: View {
 }
 
 private struct AlertSample: View {
-  @Binding var is_focused: Bool
+  @Binding var is_asking: Bool
 
   var body: some View {
-    Button("Remove this cut", systemImage: "trash") { is_focused = false }
+    Button("Remove this cut", systemImage: "trash") { is_asking = true }
       .buttonStyle(.glass)
       .controlSize(.large)
-      .alert("Remove this cut?", isPresented: Binding { !is_focused } set: { is_open in is_focused = !is_open }) {
+      .alert("Remove this cut?", isPresented: $is_asking) {
         Button("Keep it", role: .cancel) {}
         Button("Remove", role: .destructive) {}
       } message: {
@@ -90,23 +90,16 @@ private struct SwitchSample: View {
 }
 
 private struct CheckboxSample: View {
-  @State private var _names: Set = ["Blue ridge 7"]
+  @State private var _cuts = Cut.SAMPLES
 
   var body: some View {
     VStack(alignment: .leading, spacing: Space.FIELD) {
-      ForEach(Cut.SAMPLES) { cut in
-        Toggle(cut.name, isOn: _has_name(cut.name)).toggleStyle(CheckboxStyle())
-      }
+      ForEach($_cuts) { $cut in Toggle(cut.name, isOn: $cut.is_set) }
     }
+    .toggleStyle(CheckboxStyle())
     .type_style(.LABEL)
     .frame(maxWidth: .infinity, alignment: .leading)
     .pane()
-  }
-
-  private func _has_name(_ name: String) -> Binding<Bool> {
-    Binding { _names.contains(name) } set: { is_on in
-      if is_on { _names.insert(name) } else { _names.remove(name) }
-    }
   }
 }
 

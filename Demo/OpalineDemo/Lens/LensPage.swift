@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The first page: a round lens on the opal, and the tools that change its glass.
 struct LensPage: View {
-  let open_cuts: () -> Void
+  let open_cuts: @MainActor () -> Void
 
   @Environment(Bench.self) private var _bench
   @State private var _is_tuning = false

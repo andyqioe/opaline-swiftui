@@ -5,6 +5,7 @@ import SwiftUI
 struct CutsPage: View {
   @Environment(Bench.self) private var _bench
   @State private var _is_adding = false
+  @State private var _is_asking = false
   @State private var _old_cut: Cut?  // The cut that the alert asks about.
   @State private var _message: ToastMessage?
 
@@ -14,7 +15,10 @@ struct CutsPage: View {
       List {
         Section {
           ForEach($bench.cuts) { $cut in
-            CutRow(cut: $cut) { _old_cut = cut }
+            CutRow(cut: $cut) {
+              _old_cut = cut
+              _is_asking = true
+            }
           }
         } header: {
           ProgressView(value: Double(_set_count), total: Double(max(1, bench.cuts.count)))
@@ -27,7 +31,7 @@ struct CutsPage: View {
       .scrollContentBackground(.hidden)
       .overlay { if bench.cuts.isEmpty { _empty_note } }
       .toast($_message)
-      .stone_background(is_focused: _old_cut == nil)
+      .stone_background(is_focused: !_is_asking)
       .navigationTitle("Cutting list")
       .navigationSubtitle("\(_set_count) of \(bench.cuts.count) set")
       .toolbar {
@@ -39,7 +43,7 @@ struct CutsPage: View {
       }
     }
     .sheet(isPresented: $_is_adding) { CutForm(add_cut: _add_cut) }
-    .alert("Remove this cut?", isPresented: _is_asking, presenting: _old_cut) { cut in
+    .alert("Remove this cut?", isPresented: $_is_asking, presenting: _old_cut) { cut in
       Button("Keep it", role: .cancel) {}
       Button("Remove", role: .destructive) { _remove_cut(cut) }
     } message: { cut in
@@ -48,10 +52,6 @@ struct CutsPage: View {
   }
 
   private var _set_count: Int { _bench.cuts.count(where: \.is_set) }
-
-  private var _is_asking: Binding<Bool> {
-    Binding { _old_cut != nil } set: { is_asking in if !is_asking { _old_cut = nil } }
-  }
 
   private var _empty_note: some View {
     Text("The list is empty. Add a cut.").pane()

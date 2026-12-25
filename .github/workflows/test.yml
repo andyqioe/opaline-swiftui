@@ -8,6 +8,10 @@ permissions:
   contents: write
 
 jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: uname -a
   test:
     strategy:
       fail-fast: false
