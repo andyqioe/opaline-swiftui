@@ -1,0 +1,302 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -derivedDataPath build -destination id=364BE462-64FB-4DF8-8207-68405537E436 -parallel-testing-enabled NO "-only-testing:OpalineDemoUITests/BenchTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Opaline: /Users/runner/work/opaline-swiftui/opaline-swiftui @ local
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-25 05:59:30.191303+0000 OpalineDemoUITests-Runner[11376:36677] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 05:59:39.703.
+Test Suite 'OpalineDemoUITests.xctest' started at 2026-12-25 05:59:39.704.
+Test Suite 'BenchTests' started at 2026-12-25 05:59:39.704.
+Test Case '-[OpalineDemoUITests.BenchTests test_add_cut]' started.
+    t =     0.00s Start Test at 2026-12-25 05:59:39.705
+    t =     0.87s Set Up
+    t =     0.88s     Open io.github.andyqioe.OpalineDemo
+    t =     0.88s         Launch io.github.andyqioe.OpalineDemo
+    t =    12.69s             Setting up automation session
+    t =    13.45s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    17.26s Tap "Cuts" Button
+    t =    17.26s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    18.03s     Find the "Cuts" Button
+    t =    18.29s     Check for interrupting elements affecting "Cuts" Button
+    t =    18.40s     Synthesize event
+    t =    18.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    20.97s Tap "Add a cut" Button
+    t =    20.97s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    20.99s     Find the "Add a cut" Button
+    t =    21.20s     Check for interrupting elements affecting "Add a cut" Button
+    t =    21.25s     Synthesize event
+    t =    21.55s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    22.46s Tap "Add the cut" Button
+    t =    22.46s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    22.50s     Find the "Add the cut" Button
+    t =    22.84s     Check for interrupting elements affecting "Add the cut" Button
+    t =    22.95s     Synthesize event
+    t =    23.28s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    25.26s Waiting 5.0s for "Enter a name, for example Blue ridge 8." Any to exist
+    t =    26.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Enter a name, for example Blue ridge 8." Any`
+    t =    26.35s         Checking existence of `"Enter a name, for example Blue ridge 8." Any`
+    t =    27.71s Type 'Blue ridge 8' into "Name" TextField
+    t =    27.71s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    27.72s     Find the "Name" TextField
+    t =    27.88s     Check for interrupting elements affecting "Blue ridge 8" TextField
+    t =    27.99s     Synthesize event
+    t =    28.40s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    28.41s Tap "Add the cut" Button
+    t =    28.41s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    28.42s     Find the "Add the cut" Button
+    t =    28.60s     Check for interrupting elements affecting "Add the cut" Button
+    t =    28.72s     Synthesize event
+    t =    29.36s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    30.12s Waiting 5.0s for "Enter a number above 0, for example 4.20." Any to exist
+    t =    31.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Enter a number above 0, for example 4.20." Any`
+    t =    31.15s         Checking existence of `"Enter a number above 0, for example 4.20." Any`
+    t =    34.87s Type '3.5' into "Weight" TextField
+    t =    34.87s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    34.88s     Find the "Weight" TextField
+    t =    35.20s     Check for interrupting elements affecting "4.20" TextField
+    t =    35.48s     Synthesize event
+    t =    35.76s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    35.85s Tap "Add the cut" Button
+    t =    35.85s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    35.93s     Find the "Add the cut" Button
+    t =    36.16s     Check for interrupting elements affecting "Add the cut" Button
+    t =    36.33s     Synthesize event
+    t =    36.75s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    37.63s Waiting 5.0s for "The cut is saved." Any to exist
+    t =    38.72s     Checking `Expect predicate `existsNoRetry == 1` for object "The cut is saved." Any`
+    t =    38.72s         Checking existence of `"The cut is saved." Any`
+    t =    38.91s Checking existence of `"1 of 4 set" Any`
+    t =    39.11s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_add_cut]' passed (39.532 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_find_part]' started.
+    t =     0.00s Start Test at 2026-12-25 06:00:19.239
+    t =     0.09s Set Up
+    t =     0.09s     Open io.github.andyqioe.OpalineDemo
+    t =     0.09s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.09s             Terminate io.github.andyqioe.OpalineDemo:12091
+    t =     4.06s             Setting up automation session
+    t =     5.34s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.25s Tap "Parts" Button
+    t =     7.25s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.26s     Find the "Parts" Button
+    t =     7.73s     Check for interrupting elements affecting "Parts" Button
+    t =     7.81s     Synthesize event
+    t =     8.14s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.95s Tap SearchField (First Match)
+    t =     9.95s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.96s     Find the SearchField (First Match)
+    t =    10.26s     Check for interrupting elements affecting "Search the parts" SearchField
+    t =    10.45s     Synthesize event
+    t =    10.80s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.51s Type 'slid' into SearchField (First Match)
+    t =    12.51s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.51s     Find the SearchField (First Match)
+    t =    12.77s     Check for interrupting elements affecting "Search the parts" SearchField
+    t =    12.86s     Synthesize event
+    t =    13.14s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.89s Waiting 5.0s for "Slider" Button to exist
+    t =    14.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Slider" Button`
+    t =    14.94s         Checking existence of `"Slider" Button`
+    t =    15.03s Checking existence of `"Badge" Button`
+    t =    15.12s Tap "Slider" Button
+    t =    15.12s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    15.14s     Find the "Slider" Button
+    t =    15.24s     Check for interrupting elements affecting "Slider" Button
+    t =    15.30s     Synthesize event
+    t =    15.60s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    16.83s Waiting 5.0s for "Weight" Slider to exist
+    t =    17.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Weight" Slider`
+    t =    17.87s         Checking existence of `"Weight" Slider`
+    t =    18.01s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_find_part]' passed (18.350 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_move_lens]' started.
+    t =     0.00s Start Test at 2026-12-25 06:00:37.588
+    t =     0.04s Set Up
+    t =     0.05s     Open io.github.andyqioe.OpalineDemo
+    t =     0.05s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.05s             Terminate io.github.andyqioe.OpalineDemo:13078
+    t =     1.51s             Setting up automation session
+    t =     3.50s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.77s Find the "Round lens" Any
+    t =     6.21s Press "Round lens" Other[0.50, 0.50] for 0.1 seconds, then drag to "Round lens" Other[0.50, 0.50] -> (-120.0, 40.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =     6.21s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     6.22s     Find the "Round lens" Other
+    t =     6.45s     Check for interrupting elements affecting "Round lens" Other
+    t =     6.57s     Synthesize event
+    t =     6.57s         Find the "Round lens" Other
+    t =     6.83s         Find the "Round lens" Other
+    t =     7.15s         Find the "Round lens" Other
+    t =     7.46s         Find the "Round lens" Other
+    t =     7.72s         Find the "Round lens" Other
+    t =     8.68s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     8.69s Find the "Round lens" Other
+    t =     8.87s Find the "Round lens" Other
+    t =     9.05s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_move_lens]' passed (9.285 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_select_origin]' started.
+    t =     0.00s Start Test at 2026-12-25 06:00:46.873
+    t =     0.04s Set Up
+    t =     0.04s     Open io.github.andyqioe.OpalineDemo
+    t =     0.04s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.04s             Terminate io.github.andyqioe.OpalineDemo:13385
+    t =     5.77s             Setting up automation session
+    t =     7.51s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.53s Tap "Parts" Button
+    t =     9.53s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.54s     Find the "Parts" Button
+    t =     9.90s     Check for interrupting elements affecting "Parts" Button
+    t =     9.95s     Synthesize event
+    t =    10.28s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.09s Tap "Radio group" Button
+    t =    12.09s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.10s     Find the "Radio group" Button
+    t =    12.27s     Check for interrupting elements affecting "Radio group" Button
+    t =    12.38s     Synthesize event
+    t =    12.70s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.63s Find the "Queensland" Button
+    t =    14.05s Tap "Wollo" Button
+    t =    14.05s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.06s     Find the "Wollo" Button
+    t =    14.12s     Check for interrupting elements affecting "Wollo" Button
+    t =    14.20s     Synthesize event
+    t =    14.53s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.69s Find the "Wollo" Button
+    t =    14.98s Find the "Queensland" Button
+    t =    15.12s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_select_origin]' passed (15.484 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_set_cut]' started.
+    t =     0.00s Start Test at 2026-12-25 06:01:02.358
+    t =     0.04s Set Up
+    t =     0.04s     Open io.github.andyqioe.OpalineDemo
+    t =     0.04s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.04s             Terminate io.github.andyqioe.OpalineDemo:13662
+    t =     1.54s             Setting up automation session
+    t =     3.25s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.26s Tap "Cuts" Button
+    t =     5.26s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.26s     Find the "Cuts" Button
+    t =     5.56s     Check for interrupting elements affecting "Cuts" Button
+    t =     5.61s     Synthesize event
+    t =     5.96s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.92s Checking existence of `"1 of 3 set" Any`
+    t =     8.21s Tap "Night vein 2 is set" Switch
+    t =     8.21s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     8.22s     Find the "Night vein 2 is set" Switch
+    t =     8.28s     Check for interrupting elements affecting "Night vein 2 is set" Switch
+    t =     8.33s     Synthesize event
+    t =     8.64s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.24s Waiting 5.0s for "2 of 3 set" Any to exist
+    t =    10.28s     Checking `Expect predicate `existsNoRetry == 1` for object "2 of 3 set" Any`
+    t =    10.28s         Checking existence of `"2 of 3 set" Any`
+    t =    10.45s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_set_cut]' passed (10.677 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_tune_lens]' started.
+    t =     0.00s Start Test at 2026-12-25 06:01:13.036
+    t =     0.03s Set Up
+    t =     0.03s     Open io.github.andyqioe.OpalineDemo
+    t =     0.04s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.04s             Terminate io.github.andyqioe.OpalineDemo:14146
+    t =     1.69s             Setting up automation session
+    t =     3.33s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.44s Find the "Round lens" Any
+    t =     5.76s Tap "Tune the lens" Button
+    t =     5.77s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.77s     Find the "Tune the lens" Button
+    t =     5.85s     Check for interrupting elements affecting "Tune the lens" Button
+    t =     5.89s     Synthesize event
+    t =     6.19s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     6.34s Set normalized position of "Size" Slider to 0.00
+    t =     6.34s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     6.84s     Find the "Size" Slider
+    t =     7.10s     Check for interrupting elements affecting "Size" Slider
+    t =     7.20s     Synthesize event
+    t =     7.85s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     8.99s Find the "Round lens" Other
+    t =     9.62s Tap "Reset" Button
+    t =     9.62s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.62s     Find the "Reset" Button
+    t =     9.72s     Check for interrupting elements affecting "Reset" Button
+    t =     9.80s     Synthesize event
+    t =    10.13s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    10.95s Find the "Round lens" Other
+    t =    11.57s Tap "Done" Button
+    t =    11.57s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    11.57s     Find the "Done" Button
+    t =    11.65s     Check for interrupting elements affecting "Done" Button
+    t =    11.73s     Synthesize event
+    t =    12.06s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.84s Waiting 5.0s for "Size" Slider to not exist
+    t =    13.90s     Checking `Expect predicate `existsNoRetry == 0` for object "Size" Slider`
+    t =    13.90s         Checking existence of `"Size" Slider`
+    t =    13.94s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_tune_lens]' passed (14.174 seconds).
+Test Case '-[OpalineDemoUITests.BenchTests test_undo_remove]' started.
+    t =     0.00s Start Test at 2026-12-25 06:01:27.212
+    t =     0.04s Set Up
+    t =     0.05s     Open io.github.andyqioe.OpalineDemo
+    t =     0.05s         Launch io.github.andyqioe.OpalineDemo
+    t =     0.05s             Terminate io.github.andyqioe.OpalineDemo:14680
+    t =     1.74s             Setting up automation session
+    t =     3.26s             Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.25s Tap "Cuts" Button
+    t =     5.25s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     5.26s     Find the "Cuts" Button
+    t =     5.59s     Check for interrupting elements affecting "Cuts" Button
+    t =     5.75s     Synthesize event
+    t =     6.07s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.99s Tap "Actions for Coral line 11" Button
+    t =     7.99s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     7.99s     Find the "Actions for Coral line 11" Button
+    t =     8.11s     Check for interrupting elements affecting "Actions for Coral line 11" Button
+    t =     8.18s     Synthesize event
+    t =     8.48s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.13s Tap "Remove the cut" Button
+    t =     9.13s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =     9.99s     Find the "Remove the cut" Button
+    t =    10.18s     Check for interrupting elements affecting "trash" Button
+    t =    10.26s     Synthesize event
+    t =    10.57s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.28s Tap "Remove" Button
+    t =    12.28s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    12.29s     Find the "Remove" Button
+    t =    12.39s     Check for interrupting elements affecting "Remove" Button
+    t =    12.48s     Synthesize event
+    t =    12.78s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    13.29s Waiting 5.0s for "Coral line 11 is set" Switch to not exist
+    t =    14.32s     Checking `Expect predicate `existsNoRetry == 0` for object "Coral line 11 is set" Switch`
+    t =    14.32s         Checking existence of `"Coral line 11 is set" Switch`
+    t =    14.38s Tap "Undo" Button
+    t =    14.38s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.39s     Find the "Undo" Button
+    t =    14.46s     Check for interrupting elements affecting "Undo" Button
+    t =    14.53s     Synthesize event
+    t =    14.83s     Wait for io.github.andyqioe.OpalineDemo to idle
+    t =    14.85s Waiting 5.0s for "Coral line 11 is set" Switch to exist
+    t =    15.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Coral line 11 is set" Switch`
+    t =    15.89s         Checking existence of `"Coral line 11 is set" Switch`
+    t =    15.95s Tear Down
+Test Case '-[OpalineDemoUITests.BenchTests test_undo_remove]' passed (16.210 seconds).
+Test Suite 'BenchTests' passed at 2026-12-25 06:01:43.426.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 123.712 (123.722) seconds
+Test Suite 'OpalineDemoUITests.xctest' passed at 2026-12-25 06:01:43.426.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 123.712 (123.723) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 06:01:43.427.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 123.712 (123.723) seconds
+2026-12-25 06:01:45.754 xcodebuild[10041:32978] [MT] IDETestOperationsObserverDebug: 166.153 elapsed -- Testing started completed.
+2026-12-25 06:01:45.754 xcodebuild[10041:32978] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 06:01:45.754 xcodebuild[10041:32978] [MT] IDETestOperationsObserverDebug: 166.154 sec, +166.153 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/opaline-swiftui/opaline-swiftui/build/Logs/Test/Test-OpalineDemo-2026.12.25_05-58-55-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
