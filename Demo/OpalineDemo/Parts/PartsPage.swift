@@ -75,7 +75,7 @@ private struct PartPage: View {
       }
       .frame(maxWidth: 420, alignment: .leading)
       .pane()
-      .layoutPriority(1)
+      .fixedSize(horizontal: false, vertical: true)
     }
     .padding([.horizontal, .bottom], Space.FIELD)
     .stone_background(is_focused: !_is_asking)

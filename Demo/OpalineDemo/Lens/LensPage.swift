@@ -26,7 +26,7 @@ struct LensPage: View {
     VStack(spacing: Space.PANE) {
       RoundLens(setup: _bench.lens, place: $_place)
         .frame(minHeight: _bench.lens.size, idealHeight: _bench.lens.size)
-      _intro.layoutPriority(1)
+      _intro.fixedSize(horizontal: false, vertical: true)  // The lens gets the other part of the page.
     }
     .padding([.horizontal, .bottom], Space.FIELD)
   }

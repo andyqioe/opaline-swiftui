@@ -21,7 +21,7 @@ public struct CheckboxStyle: ToggleStyle {
     }
     .buttonStyle(.plain)
     .accessibilityRepresentation {
-      Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch)
+      Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch).labelsHidden()
     }
   }
 }

@@ -13,7 +13,7 @@ struct ThemeTests {
     let font = Typeface.make_font(size: metrics.size, weight: metrics.weight, sharpness: metrics.sharpness)
     #expect((CTFontCopyFamilyName(font) as String).hasPrefix("Geologica"))
     #expect(CTFontGetSize(font) == metrics.size)
-    let axes = try #require(CTFontCopyVariation(font) as? [UInt32: Double])
+    let axes = try #require(CTFontCopyVariation(font) as? [UInt32: CGFloat])
     #expect(axes[Typeface.WEIGHT_AXIS] == metrics.weight)
     #expect(axes[Typeface.SHARPNESS_AXIS] ?? 0 == metrics.sharpness)
   }

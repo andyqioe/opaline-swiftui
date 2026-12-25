@@ -67,6 +67,18 @@ final class ScreenshotTests: XCTestCase {
     }
   }
 
+  func test_large_text() throws {
+    _app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+    _app.launch()
+    try _take_picture("large_lens")
+    _app.swipeUp()
+    try _take_picture("large_lens_end")
+    _app.open_page("Cuts")
+    try _take_picture("large_cuts")
+    _app.buttons["Add a cut"].tap()
+    try _take_picture("large_form")
+  }
+
   /// Run this test on an iPad.
   func test_wide() throws {
     XCUIDevice.shared.orientation = .landscapeLeft

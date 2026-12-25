@@ -46,7 +46,8 @@ struct StoneTests {
   @Test("A stone at rest uses no GPU time")
   func rests() async throws {
     let renderer = try #require(StoneRenderer.SHARED)
-    let window = UIWindow(frame: CGRect(origin: .zero, size: Self._SIZE))
+    let window = UIWindow()
+    window.frame = CGRect(origin: .zero, size: Self._SIZE)
     let view = StoneView()
     view.frame = window.bounds
     window.addSubview(view)

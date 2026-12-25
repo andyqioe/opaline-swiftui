@@ -4,6 +4,11 @@ import XCTest
 @MainActor
 final class AccessTests: XCTestCase {
   private static let _PAGES = ["Lens", "Cuts", "Light", "Parts"]
+  // The audit reads the wrong colors on Liquid Glass. ThemeTests has the contrast.
+  // One audit of all types is too slow for a small computer, so each type has its own audit.
+  private static let _TYPES: [XCUIAccessibilityAuditType] = [
+    .dynamicType, .elementDetection, .hitRegion, .sufficientElementDescription, .textClipped, .trait,
+  ]
 
   private let _app = XCUIApplication()
 
@@ -24,11 +29,13 @@ final class AccessTests: XCTestCase {
     _app.select_opal(opal)
     for page in Self._PAGES {
       _app.open_page(page)
-      try _app.performAccessibilityAudit { issue in
-        let element = issue.element
-        print("AUDIT \(opal) | \(page) | \(issue.compactDescription) | \(element?.elementType.rawValue ?? 0)",
-          "| \(element?.label ?? "no element") | \(element?.frame ?? .zero) | \(issue.detailedDescription)")
-        return false
+      for type in Self._TYPES {
+        try _app.performAccessibilityAudit(for: type) { issue in
+          let element = issue.element
+          print("AUDIT \(opal) | \(page) | \(issue.compactDescription) | \(element?.elementType.rawValue ?? 0)",
+            "| \(element?.label ?? "no element") | \(element?.frame ?? .zero) | \(issue.detailedDescription)")
+          return false
+        }
       }
     }
   }
