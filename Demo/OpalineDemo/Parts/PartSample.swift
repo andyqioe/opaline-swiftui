@@ -35,7 +35,7 @@ private struct ButtonSample: View {
         Button("Save the cut", systemImage: "checkmark") {}.buttonStyle(.glassProminent)
         Button("Add a cut", systemImage: "plus") {}.buttonStyle(.glass)
         Button("Remove", systemImage: "trash", role: .destructive) {}.buttonStyle(.glassProminent).tint(Palette.REMOVE)
-        Button("Turn the stone", systemImage: "rotate.3d") {}
+        Button("Turn the stone", systemImage: "arrow.clockwise") {}
           .buttonStyle(.glass)
           .buttonBorderShape(.circle)
           .labelStyle(.iconOnly)
