@@ -1,0 +1,43 @@
+name: Test
+
+on:
+  push:
+    branches: [work]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro
+    steps:
+      - uses: actions/checkout@v5
+      - name: Show the tools
+        run: |
+          mkdir -p out/shots
+          { xcodebuild -version; xcrun simctl list devices available; xcodebuild -showComponent MetalToolchain; xcrun metal --version; } 2>&1 | tee out/tools.log || true
+      - name: Get the Metal compiler
+        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DESTINATION" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
+      - name: Test
+        run: |
+          xcrun simctl boot "iPhone 18 Pro" || true
+          xcrun simctl bootstatus "iPhone 18 Pro" -b
+          xcrun simctl status_bar "iPhone 18 Pro" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
+            -destination "$DESTINATION" -derivedDataPath build -parallel-testing-enabled NO > out/test.log 2>&1
+      - name: Save the output on a branch
+        if: always()
+        run: |
+          grep -E "error:|warning:" out/build.log | sort -u | head -200 > out/errors.log || true
+          cd out && ls -la . shots
+          git init -q -b ci_output && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Output of run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci_output
