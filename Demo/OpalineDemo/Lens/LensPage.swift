@@ -27,7 +27,7 @@ struct LensPage: View {
       Text("Hold it to the light")
         .type_style(.TITLE)
         .accessibilityAddTraits(.isHeader)
-      Text("Metal draws the opal. Liquid Glass bends its light. Tilt the phone, or move the round lens across the vein.")
+      Text("Metal draws the opal, and the glass bends its light. Tilt the phone, or move the lens across the vein.")
       HStack(spacing: Space.CONTROL) {
         Button("Tune the lens", systemImage: "slider.horizontal.3") {
           _place = RoundLens.ON_VEIN  // The sheet does not cover the lens there.

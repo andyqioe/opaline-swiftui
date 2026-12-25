@@ -104,7 +104,9 @@ private struct CheckboxSample: View {
   }
 
   private func _has_name(_ name: String) -> Binding<Bool> {
-    Binding { _names.contains(name) } set: { is_on in _names = _names.symmetricDifference(is_on == _names.contains(name) ? [] : [name]) }
+    Binding { _names.contains(name) } set: { is_on in
+      if is_on { _names.insert(name) } else { _names.remove(name) }
+    }
   }
 }
 
@@ -144,10 +146,8 @@ private struct SliderSample: View {
   @State private var _weight_ct = 4.2
 
   var body: some View {
-    LabeledSlider(
-      label: "Weight", text: _weight_ct.formatted(.number.precision(.fractionLength(2))) + " ct", value: $_weight_ct, range: 0.5...12
-    )
-    .pane()
+    let text = _weight_ct.formatted(.number.precision(.fractionLength(2))) + " ct"
+    LabeledSlider(label: "Weight", text: text, value: $_weight_ct, range: 0.5...12).pane()
   }
 }
 

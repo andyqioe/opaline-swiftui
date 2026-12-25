@@ -19,20 +19,20 @@ public enum TypeStyle: CaseIterable, Sendable {
 
   var metrics: TypeMetrics {
     switch self {
-    case .DISPLAY: TypeMetrics(size: 72, line_height: 72, weight: 600, tracking: -2.4, sharpness: 100, base: .largeTitle)
-    case .TITLE: TypeMetrics(size: 44, line_height: 46, weight: 600, tracking: -1, sharpness: 100, base: .largeTitle)
-    case .HEADING: TypeMetrics(size: 24, line_height: 30, weight: 600, tracking: -0.4, sharpness: 100, base: .title2)
-    case .FIGURE: TypeMetrics(size: 34, line_height: 38, weight: 500, tracking: -0.8, sharpness: 100, base: .title)
-    case .BODY: TypeMetrics(size: 16, line_height: 25, weight: 400, tracking: 0, sharpness: 0, base: .body)
-    case .LABEL: TypeMetrics(size: 15, line_height: 20, weight: 500, tracking: 0, sharpness: 0, base: .callout)
-    case .NOTE: TypeMetrics(size: 13, line_height: 18, weight: 400, tracking: 0, sharpness: 0, base: .footnote)
+    case .DISPLAY: TypeMetrics(size: 72, line: 72, weight: 600, tracking: -2.4, sharpness: 100, base: .largeTitle)
+    case .TITLE: TypeMetrics(size: 44, line: 46, weight: 600, tracking: -1, sharpness: 100, base: .largeTitle)
+    case .HEADING: TypeMetrics(size: 24, line: 30, weight: 600, tracking: -0.4, sharpness: 100, base: .title2)
+    case .FIGURE: TypeMetrics(size: 34, line: 38, weight: 500, tracking: -0.8, sharpness: 100, base: .title)
+    case .BODY: TypeMetrics(size: 16, line: 25, weight: 400, tracking: 0, sharpness: 0, base: .body)
+    case .LABEL: TypeMetrics(size: 15, line: 20, weight: 500, tracking: 0, sharpness: 0, base: .callout)
+    case .NOTE: TypeMetrics(size: 13, line: 18, weight: 400, tracking: 0, sharpness: 0, base: .footnote)
     }
   }
 }
 
 struct TypeMetrics: Sendable {
   let size: CGFloat
-  let line_height: CGFloat
+  let line: CGFloat          // Distance between two lines of text.
   let weight: CGFloat
   let tracking: CGFloat
   let sharpness: CGFloat     // Titles are in focus: 100 has sharp letters. 0 has soft letters.
@@ -65,7 +65,7 @@ private struct TypeStyling: ViewModifier {
     let weight = _metrics.weight + (_legibility == .bold ? 200 : 0)
     content
       .font(Font(Typeface.make_font(size: _metrics.size * _scale, weight: weight, sharpness: _metrics.sharpness)))
-      .lineHeight(.exact(points: _metrics.line_height * _scale))
+      .lineHeight(.exact(points: _metrics.line * _scale))
       .tracking(_metrics.tracking * _scale)
   }
 }

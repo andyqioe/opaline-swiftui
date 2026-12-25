@@ -36,10 +36,15 @@ struct ThemeTests {
 
   /// The tint of a pane on the color of the stone.
   private func _find_pane_color(_ theme: ColorScheme) -> Color {
+    let stone = _resolve(Palette.STONE, theme)
     let glass = _resolve(Palette.GLASS, theme)
-    return Color(Palette.STONE.mix(with: Palette.GLASS.opacity(1), by: Double(glass.opacity)))
+    let blend = { (below: Float, above: Float) in below + glass.opacity * (above - below) }
+    return Color(
+      Color.Resolved(
+        red: blend(stone.red, glass.red), green: blend(stone.green, glass.green), blue: blend(stone.blue, glass.blue)))
   }
 
+  /// The contrast ratio of WCAG 2.
   private func _find_contrast(_ text: Color, _ ground: Color, _ theme: ColorScheme) -> Float {
     let levels = [text, ground].map { color in _find_luminance(_resolve(color, theme)) + 0.05 }.sorted()
     return levels[1] / levels[0]

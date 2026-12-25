@@ -9,10 +9,17 @@ permissions:
 
 jobs:
   test:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: xcode-27, phone: iPhone 18 Pro }
+          - { runner: macos-26, phone: iPhone 17 Pro }
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
-      DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro
+      PHONE: ${{ matrix.phone }}
+      DESTINATION: platform=iOS Simulator,name=${{ matrix.phone }}
     steps:
       - uses: actions/checkout@v5
       - name: Show the tools
@@ -23,14 +30,13 @@ jobs:
         run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - name: Build
         run: |
-          set -o pipefail
+          xcrun simctl boot "$PHONE" || true
           xcodebuild build-for-testing -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo -destination "$DESTINATION" \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
       - name: Test
         run: |
-          xcrun simctl boot "iPhone 18 Pro" || true
-          xcrun simctl bootstatus "iPhone 18 Pro" -b
-          xcrun simctl status_bar "iPhone 18 Pro" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           TEST_RUNNER_SHOTS_DIR="$PWD/out/shots" xcodebuild test-without-building -project Demo/OpalineDemo.xcodeproj -scheme OpalineDemo \
             -destination "$DESTINATION" -derivedDataPath build -parallel-testing-enabled NO > out/test.log 2>&1
       - name: Save the output on a branch
@@ -38,6 +44,6 @@ jobs:
         run: |
           grep -E "error:|warning:" out/build.log | sort -u | head -200 > out/errors.log || true
           cd out && ls -la . shots
-          git init -q -b ci_output && git add -A
+          git init -q -b "ci_${{ matrix.runner }}" && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Output of run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci_output
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci_${{ matrix.runner }}"

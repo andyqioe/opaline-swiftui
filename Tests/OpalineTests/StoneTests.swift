@@ -110,7 +110,8 @@ private struct Picture: Equatable {
 
   /// The mean difference between a pixel and the next pixel.
   func find_detail() -> Double {
-    let gaps = zip(_pixels, _pixels.dropFirst()).map { pixel, next in abs(Self._read_level(pixel) - Self._read_level(next)) }
+    let levels = _pixels.map(Self._read_level)
+    let gaps = zip(levels, levels.dropFirst()).map { level, next in abs(level - next) }
     return gaps.reduce(0, +) / Double(gaps.count)
   }
 

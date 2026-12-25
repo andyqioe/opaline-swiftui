@@ -13,7 +13,8 @@ struct TuneSheet: View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: Space.PANE)], spacing: Space.PANE) {
           ForEach(Knob.ALL) { knob in
             LabeledSlider(
-              label: knob.label, text: knob.format(bench.lens), value: $bench.lens[dynamicMember: knob.path], range: knob.range)
+              label: knob.label, text: knob.format(bench.lens),
+              value: $bench.lens[dynamicMember: knob.path], range: knob.range)
           }
         }
         .padding(.horizontal, Space.PANE)
@@ -48,7 +49,7 @@ private struct Knob: Identifiable {
     lens[keyPath: path].formatted(.number.precision(.fractionLength(digit_count)))
   }
 
-  static let ALL = [
+  @MainActor static let ALL = [
     Knob(label: "Size", range: 96...320, digit_count: 0, path: \.size),
     Knob(label: "Zoom", range: 1...2, digit_count: 2, path: \.optics.zoom),
     Knob(label: "Bend", range: -1...2, digit_count: 2, path: \.optics.bend),

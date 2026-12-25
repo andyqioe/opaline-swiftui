@@ -28,9 +28,7 @@ struct CutRow: View {
   }
 
   @ViewBuilder private var _actions: some View {
-    Button(cut.is_set ? "Continue the work" : "Set the cut", systemImage: cut.is_set ? "arrow.uturn.left" : "checkmark") {
-      withAnimation { cut.is_set.toggle() }
-    }
+    Toggle("The cut is set", systemImage: "checkmark", isOn: $cut.is_set)
     Divider()
     _remove_button
   }

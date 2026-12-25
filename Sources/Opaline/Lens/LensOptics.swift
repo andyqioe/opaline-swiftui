@@ -13,7 +13,9 @@ public struct LensOptics: Equatable, Sendable {
   /// Blur of the opal behind the glass, in points.
   public var frost: Double
 
-  public init(zoom: Double = 1.25, bend: Double = 1.1, depth: Double = 0.6, dispersion: Double = 2.2, frost: Double = 0) {
+  public init(
+    zoom: Double = 1.25, bend: Double = 1.1, depth: Double = 0.6, dispersion: Double = 2.2, frost: Double = 0
+  ) {
     self.zoom = zoom
     self.bend = bend
     self.depth = depth

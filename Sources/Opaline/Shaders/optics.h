@@ -36,9 +36,11 @@ static float4 _read_level(texture2d<float> map, float2 uv, float mip) {
   float2 base = floor(texel) + 0.5;
   float2 near = (base - 1.0 + second / low) / size;
   float2 far = (base + 1.0 + last / high) / size;
-  float4 top = mix(map.sample(LINEAR, float2(far.x, near.y), level(mip)), map.sample(LINEAR, near, level(mip)), low.x);
-  float4 bottom = mix(map.sample(LINEAR, far, level(mip)), map.sample(LINEAR, float2(near.x, far.y), level(mip)), low.x);
-  return mix(bottom, top, low.y);
+  float4 top_left = map.sample(LINEAR, near, level(mip));
+  float4 top_right = map.sample(LINEAR, float2(far.x, near.y), level(mip));
+  float4 bottom_left = map.sample(LINEAR, float2(near.x, far.y), level(mip));
+  float4 bottom_right = map.sample(LINEAR, far, level(mip));
+  return mix(mix(bottom_right, bottom_left, low.x), mix(top_right, top_left, low.x), low.y);
 }
 
 // A soft read between two mip levels. The result shows no texel grid.

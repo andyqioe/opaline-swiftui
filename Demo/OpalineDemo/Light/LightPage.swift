@@ -25,33 +25,33 @@ struct LightPage: View {
 }
 
 private struct StepsPane: View {
-  private struct Step: Identifiable {
-    let id: LocalizedStringKey
+  private struct Step {
     let icon: String
+    let title: LocalizedStringKey
     let text: LocalizedStringKey
   }
 
   private static let _STEPS = [
     Step(
-      id: "Carve", icon: "square.3.layers.3d",
-      text: "Metal makes layers of crystal plates. Each plate has a tilt and a sphere diameter. It does this one time for each screen size."),
+      icon: "square.3.layers.3d", title: "Carve",
+      text: "Metal makes layers of crystal plates, one time. Each plate has a tilt and a sphere diameter."),
     Step(
-      id: "Light", icon: "sun.max",
-      text: "Bragg’s law gives each plate its color. Spheres of 195 nm shine violet-blue, and spheres of 262 nm shine red."),
+      icon: "sun.max", title: "Light",
+      text: "Bragg’s law gives each plate its color. Spheres of 195 nm shine violet. Spheres of 262 nm shine red."),
     Step(
-      id: "Lens", icon: "camera.aperture",
+      icon: "camera.aperture", title: "Lens",
       text: "A macro lens has a thin plane of focus. The vein stays sharp, and the blue field goes soft."),
     Step(
-      id: "Glass", icon: "circle.dotted.circle",
-      text: "Each lens bends blue light more than red light, so its rim shows a spectrum. Liquid Glass bends the image again."),
+      icon: "circle.dotted.circle", title: "Glass",
+      text: "Glass bends blue light more than red light, so the rim of a lens shows a spectrum."),
   ]
 
   var body: some View {
     VStack(alignment: .leading, spacing: Space.PANE) {
       Text("How the light goes through").type_style(.TITLE).accessibilityAddTraits(.isHeader)
-      ForEach(Self._STEPS) { step in
+      ForEach(Self._STEPS, id: \.icon) { step in
         VStack(alignment: .leading, spacing: Space.ICON) {
-          Label(step.id, systemImage: step.icon).type_style(.HEADING)
+          Label(step.title, systemImage: step.icon).type_style(.HEADING)
           Text(step.text)
         }
       }

@@ -40,7 +40,9 @@ private struct StoneBackground: ViewModifier {
   private func _show_stone(lenses: [LensShape]) -> some View {
     let tone: Double = _theme == .dark ? 0 : 1
     let focus: Double = is_focused ? 1 : 0
-    return StoneCanvas(tone: tone, focus: focus, aperture: _aperture, light: _light, is_still: _is_still, lenses: lenses)
+    let canvas = StoneCanvas(
+      tone: tone, focus: focus, aperture: _aperture, light: _light, is_still: _is_still, lenses: lenses)
+    return canvas
       .animation(_is_still ? nil : .linear(duration: 0.9), value: tone)
       .animation(_is_still ? nil : .easeOut(duration: 0.42), value: focus)
       .onAppear { Tilt.SHARED.add_watcher() }

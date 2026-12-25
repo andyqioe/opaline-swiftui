@@ -4,9 +4,11 @@ import Testing
 
 @Suite("Spectrum")
 struct SpectrumTests {
-  @Test("Each wavelength has its color", arguments: [
-    (460, SIMD3<Float>(0, 0, 1)), (532, SIMD3<Float>(0, 1, 0)), (640, SIMD3<Float>(1, 0, 0)),
-  ])
+  private static let _MAIN_COLORS: [(wavelength_nm: Float, color: SIMD3<Float>)] = [
+    (460, SIMD3(0, 0, 1)), (532, SIMD3(0, 1, 0)), (640, SIMD3(1, 0, 0)),
+  ]
+
+  @Test("Each wavelength has its color", arguments: _MAIN_COLORS)
   func finds_color(wavelength_nm: Float, main_color: SIMD3<Float>) {
     let color = Spectrum.find_color(wavelength_nm)
     #expect((color * main_color).sum() == color.max())

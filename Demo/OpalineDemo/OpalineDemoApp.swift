@@ -24,10 +24,10 @@ private struct BenchView: View {
 
   var body: some View {
     TabView(selection: $_page) {
-      Tab("Lens", systemImage: "camera.aperture", value: .LENS) { LensPage(open_cuts: { _page = .CUTS }) }
-      Tab("Cuts", systemImage: "diamond", value: .CUTS) { CutsPage() }
-      Tab("Light", systemImage: "sun.max", value: .LIGHT) { LightPage() }
-      Tab("Parts", systemImage: "magnifyingglass", value: .PARTS, role: .search) { PartsPage() }
+      Tab("Lens", systemImage: "camera.aperture", value: Page.LENS) { LensPage(open_cuts: { _page = .CUTS }) }
+      Tab("Cuts", systemImage: "diamond", value: Page.CUTS) { CutsPage() }
+      Tab("Light", systemImage: "sun.max", value: Page.LIGHT) { LightPage() }
+      Tab("Parts", systemImage: "magnifyingglass", value: Page.PARTS, role: .search) { PartsPage() }
     }
     .tabViewStyle(.sidebarAdaptable)
     .tabBarMinimizeBehavior(.onScrollDown)

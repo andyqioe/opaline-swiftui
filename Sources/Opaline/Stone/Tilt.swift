@@ -16,7 +16,7 @@ final class Tilt {
 
   private static let _REST_PULL = SIMD2(0, -0.7)  // Gravity on the screen when a person holds the device at 45 degrees.
   private static let _SHARE = 0.15                // Part of the remaining distance for each update.
-  private static let _REST_GAP = 0.002            // The light stops at this distance from the target.
+  private static let _REST_GAP = 0.006            // The light stops at this distance. A hand is never fully still.
 
   @ObservationIgnored private let _motion = CMMotionManager()
   @ObservationIgnored private var _watcher_count = 0
@@ -39,8 +39,9 @@ final class Tilt {
   }
 
   private func _follow_pull(_ pull: SIMD2<Double>) {
-    let offset = _turn_pull(pull) - Self._REST_PULL
-    let gap = offset.clamped(lowerBound: .init(repeating: -Self.RANGE), upperBound: .init(repeating: Self.RANGE)) - angle
+    let limit = SIMD2(repeating: Self.RANGE)
+    let target = (_turn_pull(pull) - Self._REST_PULL).clamped(lowerBound: -limit, upperBound: limit)
+    let gap = target - angle
     guard (gap * gap).sum() > Self._REST_GAP * Self._REST_GAP else { return }
     angle += gap * Self._SHARE
   }

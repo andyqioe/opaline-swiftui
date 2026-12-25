@@ -184,9 +184,12 @@ extension MTLDevice {
     let descriptor = MTLTextureDescriptor.texture2DDescriptor(
       pixelFormat: .rgba16Unorm, width: Spectrum.STEPS, height: 1, mipmapped: false)
     guard let texture = makeTexture(descriptor: descriptor) else { return nil }
-    let texels = Spectrum.build_ramp().map { color in SIMD4<UInt16>(SIMD4(color, 1) * 65_535, rounding: .toNearestOrEven) }
+    let texels = Spectrum.build_ramp().map { color in
+      SIMD4<UInt16>(SIMD4(color, 1) * 65_535, rounding: .toNearestOrEven)
+    }
     let area = MTLRegionMake2D(0, 0, Spectrum.STEPS, 1)
-    texture.replace(region: area, mipmapLevel: 0, withBytes: texels, bytesPerRow: MemoryLayout<SIMD4<UInt16>>.stride * texels.count)
+    let row_bytes = MemoryLayout<SIMD4<UInt16>>.stride * texels.count
+    texture.replace(region: area, mipmapLevel: 0, withBytes: texels, bytesPerRow: row_bytes)
     return texture
   }
 }
